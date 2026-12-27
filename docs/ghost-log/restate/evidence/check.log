@@ -1,0 +1,146 @@
+tree 70f015be582d732e9692f23fcb27bb5c692fd718
+Verus
+  Version: 0.2026.12.20.7c69201
+  Profile: release
+  Platform: linux_x86_64
+  Toolchain: 1.100.1-x86_64-unknown-linux-gnu (overridden by environment variable RUSTUP_TOOLCHAIN)
+
+reflex 86fb065f7a0c79be956707dbeee00257ed13be8a
+case 70f015be582d732e9692f23fcb27bb5c692fd718
+warning: field `name` has inconsistent type or visibility in different variants
+         ->name syntax will not be available for this field
+         use #[allow(inconsistent_fields)] on the struct to silence the warnign
+  --> cases/sdk-shared-core-ported/src/ports/restate/endpoint.rs:33:1
+   |
+33 | / /// A command the program asks for.
+34 | | pub enum Syscall {
+35 | |     SetState { key: Octets, value: Octets, name: Option<Octets>, unstable: bool },
+36 | |     ClearState { key: Octets, name: Option<Octets> },
+...  |
+52 | |     Run { name: Octets },
+53 | | }
+   | |_^
+
+warning: field `value` has inconsistent type or visibility in different variants
+         ->value syntax will not be available for this field
+         use #[allow(inconsistent_fields)] on the struct to silence the warnign
+  --> cases/sdk-shared-core-ported/src/ports/restate/endpoint.rs:33:1
+   |
+33 | / /// A command the program asks for.
+34 | | pub enum Syscall {
+35 | |     SetState { key: Octets, value: Octets, name: Option<Octets>, unstable: bool },
+36 | |     ClearState { key: Octets, name: Option<Octets> },
+...  |
+52 | |     Run { name: Octets },
+53 | | }
+   | |_^
+
+warning: field `target` has inconsistent type or visibility in different variants
+         ->target syntax will not be available for this field
+         use #[allow(inconsistent_fields)] on the struct to silence the warnign
+  --> cases/sdk-shared-core-ported/src/ports/restate/endpoint.rs:33:1
+   |
+33 | / /// A command the program asks for.
+34 | | pub enum Syscall {
+35 | |     SetState { key: Octets, value: Octets, name: Option<Octets>, unstable: bool },
+36 | |     ClearState { key: Octets, name: Option<Octets> },
+...  |
+52 | |     Run { name: Octets },
+53 | | }
+   | |_^
+
+note: automatically chose triggers for this expression:
+   --> cases/sdk-shared-core-ported/src/ports/restate/base.rs:304:5
+    |
+304 |     assert forall|k: K::M| table(s).dom().contains(k) <==> want.dom().contains(k) by {
+    |     ^^^^^^
+
+note:   trigger 1 of 1:
+   --> cases/sdk-shared-core-ported/src/ports/restate/base.rs:304:60
+    |
+304 |     assert forall|k: K::M| table(s).dom().contains(k) <==> want.dom().contains(k) by {
+    |                                                            ^^^^^^^^^^^^^^^^^^^^^^
+
+note: automatically chose triggers for this expression:
+   --> cases/sdk-shared-core-ported/src/ports/restate/async_results_state.rs:707:47
+    |
+707 |                 children@.len() == all.len(), forall|j: int| i <= j < all.len() ==> children@[j] == all[j],
+    |                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+note:   trigger 1 of 1:
+   --> cases/sdk-shared-core-ported/src/ports/restate/async_results_state.rs:707:101
+    |
+707 |                 children@.len() == all.len(), forall|j: int| i <= j < all.len() ==> children@[j] == all[j],
+    |                                                                                                     ^^^^^^
+
+note: Verus printed one or more automatically chosen quantifier triggers
+      because it had low confidence in the chosen triggers.
+      To suppress these messages, do one of the following:
+        (1) manually annotate a single desired trigger using `#[trigger]`
+            (example: `forall|i: int, j: int| f(i) && #[trigger] g(i) && #[trigger] h(j)`),
+        (2) manually annotate multiple desired triggers using `#![trigger ...]`
+            (example: `forall|i: int| #![trigger f(i)] #![trigger g(i)] f(i) && g(i)`),
+        (3) accept the automatically chosen trigger using `#![auto]`
+            (example: `forall|i: int, j: int| #![auto] f(i) && g(i) && h(j)`)
+        (4) use the `--triggers-mode silent` command-line option to suppress all printing of triggers.
+      (Note: triggers are used by the underlying SMT theorem prover to instantiate quantifiers;
+      the theorem prover instantiates a quantifier whenever some expression matches the
+      pattern specified by one of the quantifier's triggers.)
+   --> cases/sdk-shared-core-ported/src/ports/restate/async_results_state.rs:707:47
+    |
+707 |                 children@.len() == all.len(), forall|j: int| i <= j < all.len() ==> children@[j] == all[j],
+    |                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+verification results:: 1035 verified, 0 errors
+warning: 3 warnings emitted
+
+2569 functions
+## restate: 16 steps (vocabulary: inv `endpoint::impl&%\d+::inv$`, growth ['later', 'did'], send ['sent_gains', 'sent_same'], recv ['recvd_gains', 'recvd_same'])
+
+| step | inv | growth | send | recv | where |
+|---|---|---|---|---|---|
+| `call` | `inv` | `did` | `sent_same` | `recvd_gains` | `src/ports/restate/endpoint.rs:439` |
+| `create_signal_handle` | `inv` | `did` | `sent_same` | `recvd_gains` | `src/ports/restate/endpoint.rs:469` |
+| `do_await` | `inv` | `did` | `sent_same` | `recvd_gains` | `src/ports/restate/endpoint.rs:485` |
+| `ephemeral_state_get` | `inv` | `did` | `sent_same` | `recvd_gains` | `src/ports/restate/endpoint.rs:540` |
+| `is_completed` | `inv` | `did` | `sent_same` | `recvd_gains` | `src/ports/restate/endpoint.rs:505` |
+| `notify_error` | `inv` | `did` | `sent_same` | `recvd_gains` | `src/ports/restate/endpoint.rs:363` |
+| `notify_input` | `inv` | `later` | `sent_same` | `recvd_gains` | `src/ports/restate/endpoint.rs:274` |
+| `notify_input_closed` | `inv` | `did` | `sent_same` | `recvd_gains` | `src/ports/restate/endpoint.rs:353` |
+| `propose_run_completion` | `inv` | `did` | `sent_same` | `recvd_gains` | `src/ports/restate/endpoint.rs:528` |
+| `start` | `inv` | `did`, `later` | `sent_same` | `recvd_gains` | `src/ports/restate/endpoint.rs:256` |
+| `sys_awakeable` | `inv` | `did` | `sent_same` | `recvd_gains` | `src/ports/restate/endpoint.rs:455` |
+| `sys_end` | `inv` | `did` | `sent_same` | `recvd_gains` | `src/ports/restate/endpoint.rs:562` |
+| `sys_input` | `inv` | `did` | `sent_same` | `recvd_gains` | `src/ports/restate/endpoint.rs:425` |
+| `take_ephemeral_notification` | `inv` | `did` | `sent_same` | `recvd_gains` | `src/ports/restate/endpoint.rs:552` |
+| `take_notification` | `inv` | `did` | `sent_same` | `recvd_gains` | `src/ports/restate/endpoint.rs:518` |
+| `take_output` | `inv` | `later` | `sent_gains` | `recvd_same` | `src/ports/restate/endpoint.rs:374` |
+
+I/O-like definitions the postconditions reach: all_sent, arrow_Recv_0, arrow_Recv_1, arrow_Send_0, has_sent, io_same, outputs, pushed, receive, receive_out, recvd_gains, recvd_same, senders_named, sends_between, sent_gains, sent_same, wire, wires
+
+step contracts: no new gap (0 listed)
+audit surface matches the index (419 items, 30 roots, 19 entry points, 4 host-trait methods)
+restate: StateMatch format ok (16 fields: 16 code, 0 replay, 0 mixed)
+| `Core` field | Source | View reads | Tie | Clauses, when, relation |
+|---|---|---|---|---|
+| `phase` | code | `self.phase()` | | |
+| `replay` | code | `self.commands.m()` | | |
+| `queue` | code | `self.async_results.to_process.m()` | | |
+| `ready` | code | `self.async_results.ready.m()` | | |
+| `handles` | code | `self.async_results.handle_mapping.m()` | | |
+| `next_handle` | code | `self.async_results.next_notification_handle as nat` | | |
+| `next_cid` | code | `self.context.journal.completion_index as nat` | | |
+| `next_sid` | code | `self.context.journal.signal_index as nat` | | |
+| `children` | code | `self.tracked_invocation_ids.m()` | | |
+| `eager` | code | `self.eager_state.m()` | | |
+| `proposed` | code | `self.async_results.cached_run_completions.m()` | | |
+| `runs` | code | `self.run_state.0.m()` | | |
+| `reads` | code | `self.ephemeral_commands.commands.m()` | | |
+| `next_read` | code | `self.ephemeral_commands.last_completion_id as nat + 1` | | |
+| `input_closed` | code | `self.context.input_is_closed` | | |
+| `tried` | code | `match self.context.start_info { Some(s) if !(self.phase() is Live) \|\| self.processing_first_entry => s.tries(), _ => untried() }` | | |
+trusted manifest ok: 0 trusted items in 0 lines, all listed with a reason
+trusted manifest ok: 0 trusted items in 0 lines, all listed with a reason
+ghost fields: 6 in 1 cases, every one with a kind
+io boundary: 2 record fields, 2 extensions, 2 fresh records, 2 calls of listed crossings, 0 raw hand-overs, 0 row-tagged readings over 1 case(s) (restate); not yet on IoRec: none; no violation
+exit=0 wall=67s

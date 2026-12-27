@@ -1,0 +1,32 @@
+tree 70f015be582d732e9692f23fcb27bb5c692fd718
+sdk-shared-core @ 6037dc30cc2aa3c581b28cd84cab153a8da124aa
+    Finished `dev` profile [unoptimized] target(s) in 0.15s
+     Running `WORK/sdk-shared-core/target-rec/debug/recovery`
+  F1 live: Value(Void)
+    replay (invocation id still out): Failed(570), wrote [Error(570)]
+    replay (invocation id in the journal): Failed(570), wrote [Error(570)]
+  F2 sys_end with a command left to replay: 571 [Error(571)]
+  P7 another type, another header, an added await: 570, nothing else written
+  F3 take_notification caught panic: Expecting an invocation id here, but got Void
+  F3 do_await during cancellation caught panic: Unexpected variant! If the id handle is completed, it must be an invocation id handle!
+  F4 second start: Processing -> WaitingPreFlight, then Replaying after input, fired timer: Failed(570)
+  F4 timer after a second start with a tracked child caught panic: Expecting an invocation id here, but got Void
+  F5 timer completed when the await returns: live false, replay true
+  F6 keys a, b; a is cleared; the program then sees StateKeys(["a", "b"])
+  F7 payload checks on : another value of a state, an awakeable, a promise, the output, a signal: [570, 570, 570, 570, 570]
+  F7 payload checks off: another value of a state, an awakeable, a promise, the output, a signal: [0, 0, 0, 0, 570]
+  #99 (8.1.0) signal s delivered with 1, then 2; its two handles give (Some(Success(b"2")), None)
+  P1 an incomplete or malformed journal: 571, or 500; a completion without a result: [Error(500)]
+  P2 suspended with the input closed; the next attempt reads the timer from the journal and writes nothing twice
+  P3 a failed closure ends the attempt, or its last failure is proposed; it runs again only without a result; an ack of nothing: 571
+  P4 the first error is the only one written; a call after the end: 598
+  P5 a feature of a later version: 573
+  P5 an empty idempotency key, scope or limit key: [500, 500, 500]
+  P6 a read with the input closed: 500; during a replay: 570
+  P6 an answer that arrives, or is taken, during a replay: 571
+  P6 a program that reads and then sets state, replayed unchanged: 570; with the read in a run's closure it is replayed to its end
+  P8 a call before the journal has come, an await inside it, a second sys_input: [571, 571, 571]
+  P9 a program that goes on past an open await, replayed unchanged: 570
+  P10 a question about one of two awaited handles: the answer depends on what had arrived, and the replay gives another
+recovery: every scripted stream behaved as recorded
+exit=0 wall=0s

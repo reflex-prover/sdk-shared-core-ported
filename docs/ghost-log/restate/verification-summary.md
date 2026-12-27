@@ -55,3 +55,19 @@ The seven controls for F3 and F4 account for five rejections and two accepted fi
 
 The differential test uses a fixed seed. Upstream chooses among ready ephemeral notifications in the iteration order of a Rust `HashMap`
 (`src/vm/ephemeral_commands.rs`, `any_ready`). That order can change between processes, so counts such as replays by a changed program, questions about an open await and calls after the end can vary from run to run.
+
+## Results
+
+Run on 2026-12-27 with Verus 0.2026.12.20.7c69201. The logs are in [evidence/](evidence/), with local paths replaced. Everything ran on commit `70f015b`; the next one only adds the
+logs and this section.
+
+- `check.sh`: 1035 verified, 0 errors; no trusted items.
+- `negative_controls.py`: 331 wrong versions rejected, each with the error it names, and 8 other versions accepted: 7 alternative fixes, one per finding, and the port of review round 2 that is not wrong. The wrong ports
+  of the four rounds are controls, 34 are for the first two independent checks, and 9 for the fourth, two of them for fix F7. The third and the fifth needed none. Seven are for F3 and F4.
+- `diff.sh`: the port and upstream agree on 60,000 random invocations and 89,863 replays, 22,648 of them by a program that changed. It asks 114,440 times about an await that is open, and both sides always say no. After 123,636 of the ends of an
+  attempt the program and the runtime go on, with up to seven calls or frames. At 2,825 ends they differ as fix F2 says. The test makes no call where F1 (4,608 times) or F6 (6,265 times) would make them differ.
+  9,303 times a replay brings, on purpose, other octets in a payload whose check is waived, and 604 times in one whose check is not. 525 times a replay completes the journal's signal with another value and the check is waived (F7): the port gets the new
+  value there and upstream the journal's, and both go on alike. The port as it was before the fourth independent check fails the test at such a signal.
+  31 times a closure fails before version 7 with an error of its own that has code 570 and asks for a pause.
+- `port_diff.sh`: 12 functions as upstream, 104 changed, 22 only in the port and 102 not ported; each change is tagged and audited.
+- `recovery.sh`, which shows F1 to F7 on upstream, and reflex's `ci_local.sh lint`: passed. So did `recovery.sh --compare-pr`: at the head of pull request 134 F1 is gone, and at the head of 136 F7 is.

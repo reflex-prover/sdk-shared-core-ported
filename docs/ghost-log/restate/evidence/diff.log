@@ -1,0 +1,97 @@
+tree 70f015be582d732e9692f23fcb27bb5c692fd718
+sdk-shared-core @ 6037dc30cc2aa3c581b28cd84cab153a8da124aa
+warning: field `name` has inconsistent type or visibility in different variants
+         ->name syntax will not be available for this field
+         use #[allow(inconsistent_fields)] on the struct to silence the warnign
+  --> cases/sdk-shared-core-ported/src/ports/restate/endpoint.rs:33:1
+   |
+33 | / /// A command the program asks for.
+34 | | pub enum Syscall {
+35 | |     SetState { key: Octets, value: Octets, name: Option<Octets>, unstable: bool },
+36 | |     ClearState { key: Octets, name: Option<Octets> },
+...  |
+52 | |     Run { name: Octets },
+53 | | }
+   | |_^
+
+warning: field `value` has inconsistent type or visibility in different variants
+         ->value syntax will not be available for this field
+         use #[allow(inconsistent_fields)] on the struct to silence the warnign
+  --> cases/sdk-shared-core-ported/src/ports/restate/endpoint.rs:33:1
+   |
+33 | / /// A command the program asks for.
+34 | | pub enum Syscall {
+35 | |     SetState { key: Octets, value: Octets, name: Option<Octets>, unstable: bool },
+36 | |     ClearState { key: Octets, name: Option<Octets> },
+...  |
+52 | |     Run { name: Octets },
+53 | | }
+   | |_^
+
+warning: field `target` has inconsistent type or visibility in different variants
+         ->target syntax will not be available for this field
+         use #[allow(inconsistent_fields)] on the struct to silence the warnign
+  --> cases/sdk-shared-core-ported/src/ports/restate/endpoint.rs:33:1
+   |
+33 | / /// A command the program asks for.
+34 | | pub enum Syscall {
+35 | |     SetState { key: Octets, value: Octets, name: Option<Octets>, unstable: bool },
+36 | |     ClearState { key: Octets, name: Option<Octets> },
+...  |
+52 | |     Run { name: Octets },
+53 | | }
+   | |_^
+
+note: automatically chose triggers for this expression:
+   --> cases/sdk-shared-core-ported/src/ports/restate/async_results_state.rs:707:47
+    |
+707 |                 children@.len() == all.len(), forall|j: int| i <= j < all.len() ==> children@[j] == all[j],
+    |                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+note:   trigger 1 of 1:
+   --> cases/sdk-shared-core-ported/src/ports/restate/async_results_state.rs:707:101
+    |
+707 |                 children@.len() == all.len(), forall|j: int| i <= j < all.len() ==> children@[j] == all[j],
+    |                                                                                                     ^^^^^^
+
+note: automatically chose triggers for this expression:
+   --> cases/sdk-shared-core-ported/src/ports/restate/base.rs:304:5
+    |
+304 |     assert forall|k: K::M| table(s).dom().contains(k) <==> want.dom().contains(k) by {
+    |     ^^^^^^
+
+note:   trigger 1 of 1:
+   --> cases/sdk-shared-core-ported/src/ports/restate/base.rs:304:60
+    |
+304 |     assert forall|k: K::M| table(s).dom().contains(k) <==> want.dom().contains(k) by {
+    |                                                            ^^^^^^^^^^^^^^^^^^^^^^
+
+note: Verus printed one or more automatically chosen quantifier triggers
+      because it had low confidence in the chosen triggers.
+      To suppress these messages, do one of the following:
+        (1) manually annotate a single desired trigger using `#[trigger]`
+            (example: `forall|i: int, j: int| f(i) && #[trigger] g(i) && #[trigger] h(j)`),
+        (2) manually annotate multiple desired triggers using `#![trigger ...]`
+            (example: `forall|i: int| #![trigger f(i)] #![trigger g(i)] f(i) && g(i)`),
+        (3) accept the automatically chosen trigger using `#![auto]`
+            (example: `forall|i: int, j: int| #![auto] f(i) && g(i) && h(j)`)
+        (4) use the `--triggers-mode silent` command-line option to suppress all printing of triggers.
+      (Note: triggers are used by the underlying SMT theorem prover to instantiate quantifiers;
+      the theorem prover instantiates a quantifier whenever some expression matches the
+      pattern specified by one of the quantifier's triggers.)
+   --> cases/sdk-shared-core-ported/src/ports/restate/base.rs:304:5
+    |
+304 |     assert forall|k: K::M| table(s).dom().contains(k) <==> want.dom().contains(k) by {
+    |     ^^^^^^
+
+verification results:: 1035 verified, 0 errors
+warning: 3 warnings emitted
+
+   Compiling restate-diff v0.1.0 (WORK/sdk-shared-core/reflex/cases/sdk-shared-core-ported/scripts/restate)
+    Finished `dev` profile [unoptimized] target(s) in 0.71s
+60000 invocations, 89863 replays (22648 by a changed program), 603112 commands replayed, 672714 messages written: all the same
+calls: {"a closure's 570 that asks for a pause, before version 7": 31, "after the end": 123636, "another payload in a replay": 604, "another payload in a replay, its check waived": 9303, "ask about an open await": 114440, "ask before the await is looked at": 2179, "attach": 39953, "await": 561521, "call": 80379, "cancel": 39822, "clear": 40609, "clear_all": 39835, "complete_awakeable": 40290, "complete_promise": 40104, "complete_signal": 40336, "end": 32740, "ephemeral_get": 39594, "ephemeral_take": 11580, "get": 79853, "get_keys": 33948, "get_output": 40251, "get_promise": 39715, "notify_error": 9884, "peek_promise": 39895, "propose": 57846, "run": 80176, "send": 40245, "set": 40495, "signal_handle": 40258, "sleep": 80397, "take": 525255, "write_output": 39890}
+errors, on both sides: {500: 45398, 512: 14190, 513: 3491, 570: 59948, 571: 9704, 573: 119977, 598: 95810, 599: 26474}
+the port's fixes, as expected: {"F2: the end while the journal goes on, 571 and 570": 2825, "F7: another value of a signal, its check waived": 525}
+left out: {"F1: a question while a cancellation is owed": 2020, "F1: a result while a cancellation is owed": 2588, "F6: the keys after a clear": 6265}
+exit=0 wall=173s
