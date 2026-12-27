@@ -1,0 +1,3341 @@
+{
+ "the output is handed out with no record": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/endpoint.rs",
+    "self.inv(),"
+   ],
+   [
+    "ports/restate/endpoint.rs",
+    "self.later(*old(self)), self.core() == old(self).core(), self.journal.log@ == old(self).journal.log@, r.m() == old(self).vm.out(), self.vm.ending() == old(self).vm.ending(), self.vm.room() == old(self).vm.room(),"
+   ]
+  ]
+ },
+ "a message is handed in with no record": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/endpoint.rs",
+    "match r.1@ { Some(a) => read_as(frame, a) && self.journal.did(old(self).journal, a), None => !r.0 && self.journal == old(self).journal },"
+   ],
+   [
+    "ports/restate/endpoint.rs",
+    "proof { lemma_recorded(y, *self, a); }"
+   ]
+  ]
+ },
+ "another message is recorded than the one handed in": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/endpoint.rs",
+    "match r.1@ { Some(a) => read_as(frame, a) && self.journal.did(old(self).journal, a), None => !r.0 && self.journal == old(self).journal },"
+   ],
+   [
+    "ports/restate/endpoint.rs",
+    "proof { lemma_recorded(y, *self, a); }"
+   ]
+  ]
+ },
+ "the log says the output left, and nothing crossed": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/vm_log.rs",
+    "self.inv(), self.log@ == old(self).log@, self.sdk() == old(self).sdk(), recvd_same(old(self).received@@, self.received@@),"
+   ]
+  ]
+ },
+ "the log says a message came, and nothing crossed": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/vm_log.rs",
+    "ensures self.did(*old(self), next_hear(old(self).sdk(), m)),"
+   ]
+  ]
+ },
+ "one message fewer is recorded than is handed out": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/vm_log.rs",
+    "assert forall|u: int| 0 <= u < s1.len() implies has_sent(l, #[trigger] s1[u]) by {"
+   ],
+   [
+    "ports/restate/vm_log.rs",
+    "if u >= self.sent@@.len() { assert(s1[u] == all[u - self.sent@@.len() + self.flushed@]); }"
+   ]
+  ]
+ },
+ "an action is recorded that the state does not allow": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/vm_log.rs",
+    "ensures match x { Some(x) => self.did(*old(self), x), None => *self == *old(self) },"
+   ],
+   [
+    "ports/restate/vm_log.rs",
+    "record(self.log.borrow_mut(), self.received.borrow_mut(), x);"
+   ]
+  ]
+ },
+ "an action is recorded with a message it did not send": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/vm_log.rs",
+    "assert(P::action_holds(label, replay_from::<P>(s0, l), t, c, out));"
+   ]
+  ]
+ },
+ "an action is left open in the log": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/endpoint.rs",
+    "ensures self.vm == old(self).vm, self.did(x, e),"
+   ],
+   [
+    "ports/restate/endpoint.rs",
+    "if let Some(e) = e { lemma_recorded(x, *self, Act::Do(e)); }"
+   ]
+  ]
+ },
+ "F1: a result is delivered while a cancellation is owed, as at the pin": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/runs.rs",
+    "r matches Ok(v) ==> v.m() == offer(old(self).opts(), old(self).core(), handle as nat),"
+   ],
+   [
+    "ports/restate/runs.rs",
+    "runs_code(old(self).core()) ==> told(old(self).opts(), old(self).core(), old(self).out(), *self, Some(Event::Take(handle as nat))),"
+   ]
+  ]
+ },
+ "F1: a result is announced while a cancellation is owed, as at the pin": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/runs.rs",
+    "r == (runs_code(self.core()) && offer(self.opts(), self.core(), handle as nat) is Some),"
+   ]
+  ]
+ },
+ "F1, fixed in another way: a call that would not announce a result does not deliver one": {
+  "errors": 0,
+  "at": []
+ },
+ "F2: a program that ends too early is a protocol violation, as at the pin": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/runs.rs",
+    "proof { assert(self.out() =~= out + outputs(o, probe(c), Event::Stop)); assert(told(o, c, out, *self, Some(Event::Stop))); }"
+   ]
+  ]
+ },
+ "F2, fixed in another way: the other mismatch error": {
+  "errors": 0,
+  "at": []
+ },
+ "F3: another result is noted as an empty id": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/runs.rs",
+    "runs_code(old(self).core()) ==> r is Err == (offer(old(self).opts(), old(self).core(), handle as nat) is Some"
+   ],
+   [
+    "ports/restate/runs.rs",
+    "runs_code(old(self).core()) ==> told(old(self).opts(), old(self).core(), old(self).out(), *self, Some(Event::Take(handle as nat))),"
+   ]
+  ]
+ },
+ "F3, fixed in another way": {
+  "errors": 0,
+  "at": []
+ },
+ "F3: the attempt fails and the program is not told": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/runs.rs",
+    "ensures tells_end(*old(self), *self, r, None),"
+   ],
+   [
+    "ports/restate/runs.rs",
+    "r matches Ok(v) ==> v.m() == offer(old(self).opts(), old(self).core(), handle as nat),"
+   ]
+  ]
+ },
+ "F3: the await skips the child": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/progress.rs",
+    "r.0 matches Some(r) ==> polled(o, c, out, *self, f, r),"
+   ]
+  ]
+ },
+ "F4: a second start is taken, as at the pin": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/input.rs",
+    "ensures moved(*old(self), *self, Message::Start(msg).m(), r),"
+   ]
+  ]
+ },
+ "F4: a second start is taken while the journal is read": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/input.rs",
+    "ensures moved(*old(self), *self, Message::Start(msg).m(), r),"
+   ]
+  ]
+ },
+ "F4, fixed in another way": {
+  "errors": 0,
+  "at": []
+ },
+ "F5: a completion that repeats an id replaces the first, as at the pin": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/async_results_state.rs",
+    "proof { assert(self.ready.m() =~= pushed(old(self).ready.m(), id.m(), result.m())); }"
+   ]
+  ]
+ },
+ "F5, fixed in another way: the repeated completion is refused first": {
+  "errors": 0,
+  "at": []
+ },
+ "F6: cleared keys are listed, as at the pin": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/context.rs",
+    "forall|k: Bytes| #[trigger] keys.m().contains(k) <==> vs.dom().contains(k) && vs[k] is Some && self.values.place(k) < i,"
+   ]
+  ]
+ },
+ "F6, fixed in another way: a key is listed if it reads as a value": {
+  "errors": 0,
+  "at": []
+ },
+ "F7: the value of a signal is compared though its check is waived, as at the pin": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/messages.rs",
+    "ensures r == agrees(other.cmd(), self.cmd(), ignore_payload_equality),"
+   ]
+  ]
+ },
+ "F7, fixed in another way: the arms of upstream's pull request 136": {
+  "errors": 0,
+  "at": []
+ },
+ "a completion id is viewed as a signal's": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/published.rs",
+    "i.m() == (match i {"
+   ]
+  ]
+ },
+ "a void result is viewed as an empty value": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/published.rs",
+    "r.m() == (match r {"
+   ]
+  ]
+ },
+ "a call is viewed without its scope": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/published.rs",
+    "m14.cmd() == (Cmd { ty: CmdTy::OneWayCall, name: m14.name.m(), args: seq![Arg::Text(m14.service_name.m()), Arg::Text(m14.handler_name.m()), Arg::Pairs(m14.headers.m()), Arg::Text(m14.key.m()), Arg::Opt(m14.idempotency_key.m()), Arg::Opt(m14.scope.m()), Arg::Opt(m14.limit_key.m()), Arg::Num(m14.affinity.m())], ids: seq![m14.invocation_id_notification_idx.m()], payload: Some(Value::Bytes(m14.parameter.m())), time: m14.invoke_time as nat }),"
+   ]
+  ]
+ },
+ "the state is viewed without the results that wait": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/published.rs",
+    "x.parts() == (Core {"
+   ]
+  ]
+ },
+ "a closed attempt is viewed as live": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/published.rs",
+    "x.phase() == (match x.last_transition {"
+   ]
+  ]
+ },
+ "the program is told nothing of what its call returned": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/published.rs",
+    "took_it(o, c, h, t, e) == ({"
+   ]
+  ]
+ },
+ "a call may refuse with a journal mismatch": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/published.rs",
+    "refuses(c, e, why) == (if c.phase is Over { e is None } else { refusal(c, why) is Some && e == Some(Event::Raise { code: refusal(c, why)->Some_0, behavior: Behavior::Retry, delay: None }) }),"
+   ]
+  ]
+ },
+ "a failed call may return any error": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/published.rs",
+    "tells_end(x, y, t, why) == ({"
+   ]
+  ]
+ },
+ "a call may be refused for no reason": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/published.rs",
+    "refuses(c, e, why) == (if c.phase is Over { e is None } else { refusal(c, why) is Some && e == Some(Event::Raise { code: refusal(c, why)->Some_0, behavior: Behavior::Retry, delay: None }) }),"
+   ]
+  ]
+ },
+ "the calls that may be refused are more than the code refuses": {
+  "errors": 3,
+  "at": [
+   [
+    "ports/restate/published.rs",
+    "assert(bar(o, c, ask_of(call).0) == refused_for(o.ver, call));"
+   ],
+   [
+    "ports/restate/published.rs",
+    "unfit_args(ver, CmdTy::Call, target_of(t)) == {"
+   ],
+   [
+    "ports/restate/published.rs",
+    "unfit_args(ver, ty, args) == (match ty {"
+   ]
+  ]
+ },
+ "the output's contract promises less: nothing of what was handed out": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/contracts.rs",
+    "x.journal.sent@@ == old(x).journal.sent@@ + leaving(old(x).journal), x.journal.received@@ == old(x).journal.received@@,"
+   ]
+  ]
+ },
+ "the await's contract promises less: nothing of how it returned": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/contracts.rs",
+    "ensures tells_await(old(x).vm, x.vm, r), exists|e: Option<Event>| #[trigger] x.did(*old(x), e) && awaited_it(old(x).core(), fut(unresolved_future), r, e),"
+   ]
+  ]
+ },
+ "a call's contract promises less: nothing of its handles": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/contracts.rs",
+    "r matches Ok(a) ==> handles_of(a) == Seq::new(result_count(ask_of(call).0), |i: int| old(x).core().next_handle + i as nat)"
+   ]
+  ]
+ },
+ "a call asks for more: an attempt that is not over": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/contracts.rs",
+    "x.sys_end()"
+   ]
+  ]
+ },
+ "an attempt is started only after the last one ended": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/contracts.rs",
+    "x.start(version, options, ignore_payload_equality, awaiting_on_policy, Ghost(no));"
+   ]
+  ]
+ },
+ "the retry policy must never pause": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/runs.rs",
+    "ensures r == self.pauses(), !r;"
+   ]
+  ]
+ },
+ "the claim asks for more: no endpoint restarts": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/contracts.rs",
+    "let b = theorem_exec_restate(cfg, rt, xs);"
+   ]
+  ]
+ },
+ "the claim forgets that a diverged replay writes nothing": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/contracts.rs",
+    "forall|i: int, k: int| #[trigger] has(b.last(), i, k) && on_stream(b.last().rt, i, att(b.last(), i, k)) ==> silent(b.last().rt, att(b.last(), i, k)),"
+   ]
+  ]
+ },
+ "the claim forgets what two attempts have to do with each other": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/contracts.rs",
+    "forall|i: int, k: int, j: int, l: int| #[trigger] has(b.last(), i, k) && #[trigger] has(b.last(), j, l) ==> in_line(cfg.o, b.last(), i, k, j, l),"
+   ]
+  ]
+ },
+ "the claim forgets the journal's order": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/contracts.rs",
+    "forall|i: int, k: int, id: NoteId| #![trigger has(b.last(), i, k), delivered(b.last().rt, att(b.last(), i, k), id)]"
+   ]
+  ]
+ },
+ "the model lets a result be taken twice": {
+  "errors": 2,
+  "at": [
+   [
+    "protocol/Restate/step.rs",
+    "assert forall|id: NoteId| in_order(b, id) && kept(b, id) by {"
+   ],
+   [
+    "protocol/Restate/step.rs",
+    "ensures names_ok(b), ledger_ok(b),"
+   ]
+  ]
+ },
+ "the model's await looks at what has arrived all at once": {
+  "errors": 1,
+  "at": [
+   [
+    "protocol/Restate/point.rs",
+    "assert(visible(go(o, at(p, a), f)) =~= visible(go(o, at(p, b), f)));"
+   ],
+   [
+    "protocol/Restate/point.rs",
+    "turn(o, at(p, b), f) == turn(o, at(p, a), f),"
+   ]
+  ]
+ },
+ "the model lets a replay with another command go on": {
+  "errors": 4,
+  "at": [
+   [
+    "protocol/Restate/step.rs",
+    "assert forall|id: NoteId| #[trigger] kept(b, id) by { assert(kept(a, id)); }"
+   ],
+   [
+    "protocol/Restate/step.rs",
+    "assert(!diverges(o, a, e));"
+   ],
+   [
+    "protocol/Restate/step.rs",
+    "ensures stands_for(o, Point { c: visible(c), seen, cmds }, ask, lax, u),"
+   ],
+   [
+    "protocol/Restate/step.rs",
+    "ensures type_fits(ask, u.ty), eager_ty(u.ty) ==> result_count(ask) == 1 && u.payload is Some, u.ty is Run ==> result_count(ask) == 1,"
+   ],
+   [
+    "protocol/Restate/step.rs",
+    "lemma_finish(o, a, b, out);"
+   ]
+  ]
+ },
+ "the model's runtime forgets the order of the journal": {
+  "errors": 1,
+  "at": [
+   [
+    "protocol/Restate/runtime.rs",
+    "assert(told_as(i[b - 1], b - 1 < t.base, no) == Some(t.down[m]));"
+   ],
+   [
+    "protocol/Restate/runtime.rs",
+    "ensures stream_ok(rt_then(r, x), r.streams.len() - 1),"
+   ]
+  ]
+ },
+ "the endpoint's log is not shown to be a behavior": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/exec_bridge.rs",
+    "lemma_acts_ok(i, o, tr, n);"
+   ]
+  ]
+ },
+ "the nodes' runs are not shown to compose": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/exec_bridge.rs",
+    "assert(composed(cfg, logs, s));"
+   ]
+  ]
+ },
+ "the model's theorem is not used": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/exec_bridge.rs",
+    "assert(invocation_ok(cfg.o, b.last()));"
+   ]
+  ]
+ },
+ "the end of the behavior is not tied to the model": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/exec_bridge.rs",
+    "assert(b.last().sdks.len() == xs.len());"
+   ]
+  ]
+ },
+ "a signal's delivery is handed out and stays": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/async_results_state.rs",
+    "proof { assert(self.ready.m() =~= take(c, h).ready); }"
+   ]
+  ]
+ },
+ "the deliveries behind the first are dropped": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/async_results_state.rs",
+    "proof { assert(self.ready.m() =~= take(c, h).ready); }"
+   ]
+  ]
+ },
+ "a second signal replaces the first (SignalDelivery::Overwrite)": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/async_results_state.rs",
+    "proof { assert(self.ready.m() =~= pushed(old(self).ready.m(), id.m(), result.m())); }"
+   ]
+  ]
+ },
+ "the handle of a result that was taken stays": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/async_results_state.rs",
+    "r matches Some(v) ==> v.m() == c.ready[c.handles[handle as nat]][0] && self.holds(take(c, handle as nat)) && full(take(c, handle as nat).ready),"
+   ]
+  ]
+ },
+ "the cancel handle goes with the first cancellation": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/async_results_state.rs",
+    "r matches Some(v) ==> v.m() == c.ready[c.handles[handle as nat]][0] && self.holds(take(c, handle as nat)) && full(take(c, handle as nat).ready),"
+   ]
+  ]
+ },
+ "an ack delivers another run's result": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/async_results_state.rs",
+    "r is Ok ==> self.holds(Core {"
+   ]
+  ]
+ },
+ "an ack for a run that proposed nothing is ignored": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/async_results_state.rs",
+    "r is Ok <==> c.proposed.dom().contains(completion_id as nat),"
+   ],
+   [
+    "ports/restate/async_results_state.rs",
+    "r is Ok ==> self.holds(Core {"
+   ]
+  ]
+ },
+ "a notification is dropped while the journal is replayed": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/input.rs",
+    "ensures moved(*old(self), *self, Message::Notification(msg).m(), r),"
+   ]
+  ]
+ },
+ "the two handles of a call are swapped": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/calls.rs",
+    "let handles = self.completable_entry(expected, completion_ids, unstable_serialization, Ghost(c))?;"
+   ]
+  ]
+ },
+ "two awakeables share an index": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/context.rs",
+    "ensures r == old(self).signal_index, self.signal_index == r + 1, self.completion_index == old(self).completion_index,"
+   ]
+  ]
+ },
+ "a run's proposal goes out under its handle, not its completion id": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/runs.rs",
+    "proof { assert(self.out() =~= out + outputs(o, probe(c), Event::Propose { handle: notification_handle as nat, value: v })); }"
+   ]
+  ]
+ },
+ "a run's result is kept but no ack is asked for": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/runs.rs",
+    "proof { assert(self.out() =~= out + outputs(o, probe(c), Event::Propose { handle: notification_handle as nat, value: v })); }"
+   ]
+  ]
+ },
+ "a run whose result is in the journal is executed again": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/runs.rs",
+    "assert(self.core() == issued(o, c, ask, used));"
+   ],
+   [
+    "ports/restate/runs.rs",
+    "r matches Ok(h) ==> h.handle == old(self).core().next_handle && h.replayed == has_note(old(self).core(), NoteId::Completion(old(self).core().next_cid)),"
+   ]
+  ]
+ },
+ "an ephemeral answer is delivered under any id": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/ephemeral_commands.rs",
+    "self.commands.m() == (if old(self).commands.m().dom().contains(completion_id as nat) { old(self).commands.m().insert(completion_id as nat, Some(value.m())) }"
+   ]
+  ]
+ },
+ "a suspension leaves out the signals that have a name": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/async_results_state.rs",
+    "assert(u.names =~= n.names);"
+   ]
+  ]
+ },
+ "a suspension leaves out what nested futures wait for": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/async_results_state.rs",
+    "proof { assert(tree(future).nested =~= t0.nested.push(tree(nested))); lemma_kids(other); }"
+   ]
+  ]
+ },
+ "a suspension does not say that a cancellation ends the wait": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/async_results_state.rs",
+    "assert(u.signals =~= n.signals);"
+   ]
+  ]
+ },
+ "an await looks at two notifications at once": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/async_results_state.rs",
+    "r ==> forall|c: Core| #[trigger] old(self).holds(c) ==> self.holds(look(c)),"
+   ]
+  ]
+ },
+ "the first of several futures waits for all of them": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/async_results_state.rs",
+    "proof { lemma_walk_next(c, f, v0, v, p, i as int, g); lemma_walked_next(c, f, v0, v, p, i as int, h0, hs, pending_handles@); }"
+   ],
+   [
+    "ports/restate/async_results_state.rs",
+    "walk(c, f, v0, futures@, p, i as int), walked(c, f, v0, p, i as int, h0, pending_handles@), any_completed_resolving_acks == (among(acked(c, v0, p, i as int), Res::Done(true)) || among(acked(c, v0, p, i as int), Res::Done(false))), !any_completed, i <= futures@.len(),"
+   ]
+  ]
+ },
+ "one failed child ends the wait for a success": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/async_results_state.rs",
+    "ensures resolved(c, f0, with(fut(f0), futs(futures@)), old(pending_handles)@, pending_handles@, r),"
+   ]
+  ]
+ },
+ "one failed child does not end the wait for all successes": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/async_results_state.rs",
+    "lemma_walk_drop(c, f, v0, v, p, i as int, g);"
+   ]
+  ]
+ },
+ "an await during a replay waits for the runtime instead of failing": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/progress.rs",
+    "ensures self.room() == old(self).room(), ({"
+   ]
+  ]
+ },
+ "the cancellation is told before the children's ids are known": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/progress.rs",
+    "proof { assert(self.core().children[i as int].id is Some); }"
+   ]
+  ]
+ },
+ "an attempt that waits for a run suspends": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/progress.rs",
+    "ensures self.room() == old(self).room(), ({"
+   ]
+  ]
+ },
+ "an attempt suspends while an ephemeral read is out": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/progress.rs",
+    "ensures self.room() == old(self).room(), ({"
+   ]
+  ]
+ },
+ "a command of another type is taken for the journal's": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/journal.rs",
+    "r matches Err(e) ==> tells_end(*old(self), *self, r, None) && matched(*old(self), *self, expected.cmd(), lax, Err(e)),"
+   ],
+   [
+    "ports/restate/journal.rs",
+    "r matches Ok(m) ==> old(self).commands.m().len() > 0 && *self == (CoreVM { commands: self.commands, ..*old(self) }) && self.commands.m() == old(self).commands.m().skip(1)"
+   ]
+  ]
+ },
+ "a command with other arguments is taken for the journal's": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/journal.rs",
+    "ensures tells_end(*old(self), *self, r, None), matched(*old(self), *self, expected.cmd(), unstable_serialization, match r { Ok(m) => Ok(Some(m)), Err(e) => Err(e) }),"
+   ]
+  ]
+ },
+ "payloads are never compared": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/journal.rs",
+    "ensures tells_end(*old(self), *self, r, None), matched(*old(self), *self, expected.cmd(), unstable_serialization, match r { Ok(m) => Ok(Some(m)), Err(e) => Err(e) }),"
+   ]
+  ]
+ },
+ "a mismatch is reported as a protocol violation": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/journal.rs",
+    "ensures tells_end(*old(self), *self, r, None), matched(*old(self), *self, expected.cmd(), unstable_serialization, match r { Ok(m) => Ok(Some(m)), Err(e) => Err(e) }),"
+   ]
+  ]
+ },
+ "the command that does not match is written": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/journal.rs",
+    "ensures tells_end(*old(self), *self, r, None), matched(*old(self), *self, expected.cmd(), unstable_serialization, match r { Ok(m) => Ok(Some(m)), Err(e) => Err(e) }),"
+   ]
+  ]
+ },
+ "the replay ends one command early": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/vm.rs",
+    "self.phase() == (if old(self).commands.m().len() == 0 { Phase::Live } else { Phase::Replay }),"
+   ],
+   [
+    "ports/restate/vm.rs",
+    "self.processing_first_entry == (old(self).commands.m().len() == 0 || old(self).processing_first_entry),"
+   ]
+  ]
+ },
+ "the journal counts as read one entry early": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/input.rs",
+    "if entries_to_replay <= self.received_entries + 1 {"
+   ],
+   [
+    "ports/restate/input.rs",
+    "self.core() == counted(old(self).core()),"
+   ]
+  ]
+ },
+ "a state read of another key is taken for the journal's": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/reads.rs",
+    "proof { assert(self.out() =~= out + issued_out(c, held)); lemma_read(o, c, out, *self, ask, lax, held); }"
+   ]
+  ]
+ },
+ "an ephemeral read during a replay goes out": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/runs.rs",
+    "proof { assert(out + Seq::<OutMsg>::empty() =~= out); assert(told(o, c, out, *self, read)); }"
+   ]
+  ]
+ },
+ "the target of a send is not compared": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/messages.rs",
+    "ensures r == agrees(other.cmd(), self.cmd(), ignore_payload_equality),"
+   ]
+  ]
+ },
+ "the id of a call's result is not compared": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/messages.rs",
+    "ensures r == agrees(other.cmd(), self.cmd(), ignore_payload_equality),"
+   ]
+  ]
+ },
+ "a new attempt goes on with the state of the last one": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/endpoint.rs",
+    "lemma_later(x, *self, Act::Start { no });"
+   ]
+  ]
+ },
+ "a second error goes out after the first": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/vm.rs",
+    "self.fail(e)"
+   ],
+   [
+    "ports/restate/vm.rs",
+    "self.phase() is Over, ends_once(*old(self), *self), self.ending() == Some(r.m()), old(self).ending() is None ==> r.m() == rated(old(self).opts(), e),"
+   ]
+  ]
+ },
+ "a cleared key is forgotten, and asked for again": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/context.rs",
+    "ensures self.m() == (Eager { values: old(self).m().values.insert(k.m(), None), ..old(self).m() }),"
+   ]
+  ]
+ },
+ "the state after a clear counts as partial": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/context.rs",
+    "ensures self.m() == (Eager { partial: false, values: Map::empty() }),"
+   ]
+  ]
+ },
+ "an unknown key reads as empty": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/context.rs",
+    "ensures says(r, known_value(self.m(), k.m())),"
+   ]
+  ]
+ },
+ "a run is executed twice at once": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/run_state.rs",
+    "r matches Some(h) ==> any_handle@.contains(h) && old(self).0.m().dom().contains(h as nat) && !old(self).0.m()[h as nat]"
+   ]
+  ]
+ },
+ "a replay that diverges is refused with another error": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/calls.rs",
+    "ensures made(*old(self), *self, issue(CmdTy::Sleep, name.m(), seq![], None, wake_up_time_since_unix_epoch as nat), false, r),"
+   ]
+  ]
+ },
+ "a read that diverges tells the program that it is suspended": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/reads.rs",
+    "ensures tells_end(*old(self), *self, r, None), r is Ok ==> !(self.phase() is Over), asks(old(self).opts(), c, old(self).out(), *self, Ask::Get { key: key.m(), name: name.m() }, unstable_serialization, r is Ok),"
+   ]
+  ]
+ },
+ "a call that comes too early tells the program that the attempt is over": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/vm.rs",
+    "r is Err ==> tells_end(*old(self), *self, r, None) && refused_call(old(self).opts(), old(self).core(), old(self).out(), *self, None),"
+   ]
+  ]
+ },
+ "the host's error is reported as another one": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/runs.rs",
+    "else { assert(told(o, c, out, *self, Some(Event::Raise { code: error.m().0, behavior: error.m().1, delay: error.m().2 }))); }"
+   ],
+   [
+    "ports/restate/runs.rs",
+    "ends_once(*old(self), *self), old(self).ending() is None ==> self.ending() == Some(taken_as(old(self).opts(), error)),"
+   ]
+  ]
+ },
+ "a call that needs nothing is refused in an old version": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/calls.rs",
+    "r is Err ==> ({"
+   ]
+  ]
+ },
+ "the outcome of a closure is refused": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/runs.rs",
+    "proposes(*old(self), *self, notification_handle as nat, value, *retry_policy, r is Ok),"
+   ]
+  ]
+ },
+ "a read that the runtime cannot answer looks as if it had gone out": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/runs.rs",
+    "ensures tells_end(*old(self), *self, r, read_bar(old(self).opts())),"
+   ],
+   [
+    "ports/restate/runs.rs",
+    "r matches Ok(i) ==> i == old(self).core().next_read,"
+   ]
+  ]
+ },
+ "the children are cancelled, but one": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/progress.rs",
+    "proof { assert(self.core().children =~= seq![]); }"
+   ]
+  ]
+ },
+ "a cancellation is told and not taken": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/progress.rs",
+    "assert(self.core() == take(d, cancel_handle()));"
+   ]
+  ]
+ },
+ "a sleep that does not fit is cut": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/calls.rs",
+    "ensures made(*old(self), *self, issue(CmdTy::Sleep, name.m(), seq![], None, wake_up_time_since_unix_epoch as nat), false, r),"
+   ]
+  ]
+ },
+ "the policy is not told of the tries before this attempt": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/runs.rs",
+    "proof { assert(retry_info == tries_with(c, attempt_duration)); }"
+   ]
+  ]
+ },
+ "the policy is told of tries that were made for an entry that is stored": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/runs.rs",
+    "proof { assert(retry_info == tries_with(c, attempt_duration)); }"
+   ]
+  ]
+ },
+ "the time since the last entry counts although nothing was tried": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/context.rs",
+    "r.retry_loop_duration == (match self.start_info { Some(s) => if s.tries().count == 0 { 0 } else { s.tries().time }, None => 0 }),"
+   ]
+  ]
+ },
+ "the delay that the policy asks for is dropped": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/runs.rs",
+    "r matches Err(e) ==> forall|h: nat| #[trigger] settles_run(c, h, run_exit_result, *retry_policy, false, Some(Event::Raise { code: e.m().0, behavior: e.m().1, delay: e.m().2 })),"
+   ]
+  ]
+ },
+ "the policy pauses, and the invocation is retried": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/runs.rs",
+    "r matches Err(e) ==> forall|h: nat| #[trigger] settles_run(c, h, run_exit_result, *retry_policy, false, Some(Event::Raise { code: e.m().0, behavior: e.m().1, delay: e.m().2 })),"
+   ]
+  ]
+ },
+ "a call after a suspension says that the program came too early": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/vm.rs",
+    "r is Err ==> tells_end(*old(self), *self, r, None) && refused_call(old(self).opts(), old(self).core(), old(self).out(), *self, None),"
+   ]
+  ]
+ },
+ "an attempt that failed is ready, or not, but not over": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/vm.rs",
+    "self.phase() is Over ==> (r matches Err(e) && e.m() == (match self.ending() { Some(e) => e, None => (598nat, Behavior::Retry, None::<nat>) })),"
+   ]
+  ]
+ },
+ "a replay counts as processing": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/vm.rs",
+    "ensures r == state_as(self.phase()),"
+   ]
+  ]
+ },
+ "the hint goes out although the host asked for none": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/progress.rs",
+    "self.wf(), self.opts() == old(self).opts(), self.core() == old(self).core(), self.ending() is None, hints(self.opts(), self.core(), w, h@),"
+   ]
+  ]
+ },
+ "the hint is sent while a closure executes": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/progress.rs",
+    "self.wf(), self.opts() == old(self).opts(), self.core() == old(self).core(), self.ending() is None, hints(self.opts(), self.core(), w, h@),"
+   ]
+  ]
+ },
+ "the hint forgets the results that only wait for their acknowledgement": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/progress.rs",
+    "proof { assert(waiting_useful_run_work == at_work(d, w)); }"
+   ]
+  ]
+ },
+ "a race is suspended as if it waited for all": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/async_results_state.rs",
+    "assert(wire(hs, fut(u)) == wires(hs, kind, crate::protocol::Restate::core::children(fut(u))));"
+   ]
+  ]
+ },
+ "a nested await is suspended as one list": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/async_results_state.rs",
+    "proof { assert(tree(future).nested =~= t0.nested.push(tree(nested))); lemma_kids(other); }"
+   ]
+  ]
+ },
+ "an await that acknowledgements will fail counts as one they do not settle": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/async_results_state.rs",
+    "ensures r.m() == state_acked(c, handle as nat),"
+   ]
+  ]
+ },
+ "a missing feature is named before an argument that no version carries": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/calls.rs",
+    "r is Err ==> ({"
+   ]
+  ]
+ },
+ "an error of the host that an old version cannot carry goes out as it is": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/runs.rs",
+    "ends_once(*old(self), *self), old(self).ending() is None ==> self.ending() == Some(taken_as(old(self).opts(), error)),"
+   ],
+   [
+    "ports/restate/runs.rs",
+    "ensures reported_error(old(self).opts(), old(self).core(), old(self).out(), *self, error),"
+   ]
+  ]
+ },
+ "a closed attempt that is asked for a missing feature says 598": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/vm.rs",
+    "r is Err ==> tells_end(*old(self), *self, r, Some(573)) && refused_call(old(self).opts(), old(self).core(), old(self).out(), *self, Some(573)),"
+   ]
+  ]
+ },
+ "the last output does not say that it is the last": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/published.rs",
+    "x.wf() == ({"
+   ]
+  ]
+ },
+ "a failed call may tell another error than the runtime gets": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/published.rs",
+    "ends_once(x, y) == ((x.ending() is Some ==> y.ending() == x.ending())"
+   ],
+   [
+    "ports/restate/published.rs",
+    "tells_end(x, y, t, why) == ({"
+   ]
+  ]
+ },
+ "the await's contract promises less: nothing of how the attempt ended": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/contracts.rs",
+    "ensures tells_await(old(x).vm, x.vm, r), exists|e: Option<Event>| #[trigger] x.did(*old(x), e) && awaited_it(old(x).core(), fut(unresolved_future), r, e),"
+   ]
+  ]
+ },
+ "after a bad frame the machine keeps another behavior than it sent": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/endpoint.rs",
+    "proof { lemma_recorded(y, *self, a); }"
+   ],
+   [
+    "ports/restate/endpoint.rs",
+    "self.inv(), self.later(*old(self)), self.kept(*old(self)), !r.0 ==> self.core().phase is Over, r.0 && self.core().phase is Over ==> old(self).core().phase is Over,"
+   ]
+  ]
+ },
+ "an input that ends early leaves another delay than was sent": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/endpoint.rs",
+    "self.note(Ghost(x), Ghost(Some(Event::CloseInput)));"
+   ]
+  ]
+ },
+ "the policy is specified as one that never pauses": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/published.rs",
+    "propose_bar(o, c, h, x, b) == (if o.ver < 6 && failure_metadata(x) || o.ver < 7 && b { Some(573nat) } else if c.phase is Live && !executes(c, h) { Some(571nat) } else { None }),"
+   ]
+  ]
+ },
+ "a command after the end is reported as a mismatch": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/input.rs",
+    "ensures moved(*old(self), *self, Message::Command(msg).m(), r),"
+   ]
+  ]
+ },
+ "octets that are no message are ignored after the end": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/input.rs",
+    "old(self).phase() is Over && old(self).ending() is None ==> self.ending() == plainly(late(msg.m())),"
+   ]
+  ]
+ },
+ "a message that only the service sends is ignored after the end": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/input.rs",
+    "old(self).phase() is Over && old(self).ending() is None ==> self.ending() == plainly(late(msg.m())),"
+   ]
+  ]
+ },
+ "a bad frame after the end is reported as another error": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/endpoint.rs",
+    "old(self).vm.phase() is Over && old(self).vm.ending() is None ==> self.vm.phase() is Over && self.vm.ending() == late_frame(old(self).vm.opts(), frame),"
+   ]
+  ]
+ },
+ "the last output taken uses up the handles": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/endpoint.rs",
+    "self.later(*old(self)), self.core() == old(self).core(), self.journal.log@ == old(self).journal.log@, r.m() == old(self).vm.out(), self.vm.ending() == old(self).vm.ending(), self.vm.room() == old(self).vm.room(),"
+   ]
+  ]
+ },
+ "closing the input of a closed attempt uses up the handles": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/input.rs",
+    "ensures told(old(self).opts(), old(self).core(), old(self).out(), *self, Some(Event::CloseInput)), same_numbers(*old(self), *self), ends_once(*old(self), *self),"
+   ]
+  ]
+ },
+ "an outcome that comes after the end is an error that the caller is not told": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/runs.rs",
+    "proposes(*old(self), *self, notification_handle as nat, value, *retry_policy, r is Ok),"
+   ],
+   [
+    "ports/restate/runs.rs",
+    "tells_end(*old(self), *self, r, propose_bar(old(self).opts(), old(self).core(), notification_handle as nat, value, retry_policy.pauses())),"
+   ]
+  ]
+ },
+ "the contract of the input leaves open what a late frame does": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/contracts.rs",
+    "old(x).core().phase is Over && old(x).vm.ending() is None ==> x.vm.ending() == late_error(old(x).vm.opts(), frames@),"
+   ]
+  ]
+ },
+ "the contract of closing the input leaves open what it does to a closed attempt": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/contracts.rs",
+    "ensures x.did(*old(x), Some(Event::CloseInput)), old(x).core().phase is Over ==> x.vm.ending() == old(x).vm.ending(),"
+   ]
+  ]
+ },
+ "the contract of a question leaves open what it does to a closed attempt": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/contracts.rs",
+    "x.did(*old(x), if old(x).core().phase is Replay || old(x).core().phase is Live { Some(Event::Peek(handle as nat)) } else { None }), x.vm.ending() == old(x).vm.ending(),"
+   ]
+  ]
+ },
+ "the contract of the output leaves open what waits then": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/contracts.rs",
+    "x.journal.waiting().len() == 0,"
+   ]
+  ]
+ },
+ "a late command is specified as one to ignore": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/published.rs",
+    "late(m) == (match m {"
+   ]
+  ]
+ },
+ "a record is specified without what the specification allows": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/published.rs",
+    "b.did(a, x) == ({"
+   ]
+  ]
+ },
+ "the room of an attempt that is over is specified as whatever it is": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/published.rs",
+    "ends_once(x, y) == ((x.ending() is Some ==> y.ending() == x.ending())"
+   ],
+   [
+    "ports/restate/published.rs",
+    "tells_end(x, y, t, why) == ({"
+   ]
+  ]
+ },
+ "twins: the contracts leave open what a late frame does": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/twins.rs",
+    "lemma_both_read(x0, *x, y0, *y, a@, b@, xs, ys);"
+   ]
+  ]
+ },
+ "twins: the contracts leave open what closing the input does to a closed attempt": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/twins.rs",
+    "proof { lemma_twins(x0, *x, y0, *y, Some(Event::CloseInput)); }"
+   ]
+  ]
+ },
+ "twins: the contracts leave open what a question does to a closed attempt": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/twins.rs",
+    "proof { lemma_twins(x0, *x, y0, *y, if x0.core().phase is Replay || x0.core().phase is Live { Some(Event::Peek(handle as nat)) } else { None }); }"
+   ]
+  ]
+ },
+ "twins: the contracts leave open whether there is room once the output is taken": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/twins.rs",
+    "ensures twins(*x, *y), same_messages(r.0.m(), r.1.m()), x.vm.context.output.is_closed == y.vm.context.output.is_closed,"
+   ]
+  ]
+ },
+ "twins: the contracts leave open what waits once the output is taken": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/twins.rs",
+    "ensures twins(*x, *y), same_messages(r.0.m(), r.1.m()), x.vm.context.output.is_closed == y.vm.context.output.is_closed,"
+   ]
+  ]
+ },
+ "twins: the contracts leave open which error the host's becomes": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/twins.rs",
+    "lemma_twins(x0, *x, y0, *y, a);"
+   ]
+  ]
+ },
+ "twins: the contracts leave open whether a run was replayed": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/twins.rs",
+    "lemma_answers(r->Ok_0, s->Ok_0);"
+   ]
+  ]
+ },
+ "twins: the contracts leave open which input is returned": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/twins.rs",
+    "ensures twins(*x, *y), same_end(r.0, r.1), r.0 matches Ok(m) ==> (r.1 matches Ok(n) && m.cmd() == n.cmd()),"
+   ]
+  ]
+ },
+ "twins: the contracts leave open the error of an attempt that is over": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/twins.rs",
+    "ensures same_end(r.0, r.1), r.0 matches Ok(b) ==> r.1 == Ok::<bool, Error>(b),"
+   ]
+  ]
+ },
+ "a limit key goes out in a version that lacks it, by definition too": {
+  "errors": 3,
+  "at": [
+   [
+    "ports/restate/published.rs",
+    "assert(bar(o, c, ask_of(call).0) == refused_for(o.ver, call));"
+   ],
+   [
+    "ports/restate/published.rs",
+    "unfit_args(ver, CmdTy::Call, target_of(t)) == {"
+   ],
+   [
+    "ports/restate/published.rs",
+    "unfit_args(ver, ty, args) == (match ty {"
+   ]
+  ]
+ },
+ "a deployment goes out in a version that lacks it, by definition too": {
+  "errors": 3,
+  "at": [
+   [
+    "ports/restate/published.rs",
+    "assert(bar(o, c, ask_of(call).0) == refused_for(o.ver, call));"
+   ],
+   [
+    "ports/restate/published.rs",
+    "unfit_args(ver, CmdTy::Call, target_of(t)) == {"
+   ],
+   [
+    "ports/restate/published.rs",
+    "unfit_args(ver, ty, args) == (match ty {"
+   ]
+  ]
+ },
+ "the scope of an invocation to attach to goes out in a version that lacks it, by definition too": {
+  "errors": 3,
+  "at": [
+   [
+    "ports/restate/published.rs",
+    "Syscall::AttachInvocation { target } => { scopes(target); assert(bar(o, c, ask_of(call).0) == refused_for(o.ver, call)); },"
+   ],
+   [
+    "ports/restate/published.rs",
+    "Syscall::GetInvocationOutput { target } => { scopes(target); assert(bar(o, c, ask_of(call).0) == refused_for(o.ver, call)); },"
+   ],
+   [
+    "ports/restate/published.rs",
+    "unfit_args(ver, CmdTy::AttachInvocation, g.m()) == (match g {"
+   ],
+   [
+    "ports/restate/published.rs",
+    "unfit_args(ver, ty, args) == (match ty {"
+   ]
+  ]
+ },
+ "a signal carries the metadata of a failure in a version that lacks it, by definition too": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/restate/published.rs",
+    "Syscall::CompleteSignal { target, name, value } => { assert(bar(o, c, ask_of(call).0) == refused_for(o.ver, call)); },"
+   ],
+   [
+    "ports/restate/published.rs",
+    "bar(o, c, ask) == (match ask {"
+   ]
+  ]
+ },
+ "the model leaves open which combinators a suspension has": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/twins.rs",
+    "lemma_same_tree(c, c.handles, w, g, k);"
+   ]
+  ]
+ },
+ "the model lets a suspension have nodes that are over": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/resolve.rs",
+    "ensures children(f).contains(x), !spent(f, eval(c, x)), shaved(c, x, y),"
+   ]
+  ]
+ },
+ "the model takes a race for a wait for all": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/trees.rs",
+    "lemma_same(t, u);"
+   ]
+  ]
+ },
+ "all of races is suspended as a wait until all have settled": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/progress.rs",
+    "ensures trims(c, w, g),"
+   ]
+  ]
+ },
+ "the first success of races is suspended as a race": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/progress.rs",
+    "ensures trims(c, w, g),"
+   ]
+  ]
+ },
+ "review 1: the id of a child is taken, and the program never gets it": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/progress.rs",
+    "assert(self.core() == go(o, d, f));"
+   ]
+  ]
+ },
+ "review 1: a signal that nobody listens for yet is dropped": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/async_results_state.rs",
+    "r ==> forall|c: Core| #[trigger] old(self).holds(c) ==> self.holds(look(c)),"
+   ]
+  ]
+ },
+ "review 1: two handles of one signal are one": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/endpoint.rs",
+    "exists|e: Option<Event>| #[trigger] self.did(*old(self), e) && listened(old(self).vm, Some(signal_name.m()), r is Ok, e),"
+   ],
+   [
+    "ports/restate/endpoint.rs",
+    "self.note(Ghost(x), Ghost(choose|e: Option<Event>| #[trigger] told(x.vm.opts(), x.core(), x.vm.out(), self.vm, e) && listened(x.vm, Some(name), r is Ok, e)));"
+   ]
+  ]
+ },
+ "review 1: the proposed result is kept under the handle": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/runs.rs",
+    "ensures told(old(self).opts(), c, old(self).out(), *self, Some(Event::Propose { handle: notification_handle as nat, value: value.m() })),"
+   ]
+  ]
+ },
+ "review 1: an acknowledged result overtakes the queue": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/input.rs",
+    "ensures moved(*old(self), *self, Message::ProposeRunCompletionAck(msg).m(), r),"
+   ]
+  ]
+ },
+ "review 1: the newest delivery of a signal comes first": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/async_results_state.rs",
+    "proof { assert(self.ready.m() =~= take(c, h).ready); }"
+   ],
+   [
+    "ports/restate/async_results_state.rs",
+    "r matches Some(v) ==> v.m() == c.ready[c.handles[handle as nat]][0] && self.holds(take(c, handle as nat)) && full(take(c, handle as nat).ready),"
+   ]
+  ]
+ },
+ "review 1: a replayed read sees the state of now": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/reads.rs",
+    "proof { assert(self.out() =~= out + issued_out(c, held)); lemma_read(o, c, out, *self, ask, lax, held); }"
+   ]
+  ]
+ },
+ "review 1: a notification does not count as a known entry": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/input.rs",
+    "ensures moved(*old(self), *self, Message::Notification(msg).m(), r),"
+   ]
+  ]
+ },
+ "review 1: a closure's outcome is refused before version 7": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/runs.rs",
+    "proposes(*old(self), *self, notification_handle as nat, value, *retry_policy, r is Ok),"
+   ],
+   [
+    "ports/restate/runs.rs",
+    "tells_end(*old(self), *self, r, propose_bar(old(self).opts(), old(self).core(), notification_handle as nat, value, retry_policy.pauses())),"
+   ]
+  ]
+ },
+ "review 1: a cancellation jumps the queue": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/input.rs",
+    "ensures moved(*old(self), *self, Message::Notification(msg).m(), r),"
+   ]
+  ]
+ },
+ "review 1: is_completed sees what has only arrived": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/runs.rs",
+    "r == (runs_code(self.core()) && offer(self.opts(), self.core(), handle as nat) is Some),"
+   ]
+  ]
+ },
+ "review 1: the program ends one command before the journal": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/runs.rs",
+    "proof { assert(self.out() =~= out + outputs(o, probe(c), Event::Stop)); assert(told(o, c, out, *self, Some(Event::Stop))); }"
+   ]
+  ]
+ },
+ "review 1: an await that the journal does not know runs a closure": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/progress.rs",
+    "ensures self.room() == old(self).room(), ({"
+   ]
+  ]
+ },
+ "review 1: after a mismatch the calls say that the attempt is suspended": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/vm.rs",
+    "r is Err ==> tells_end(*old(self), *self, r, None) && refused_call(old(self).opts(), old(self).core(), old(self).out(), *self, None),"
+   ]
+  ]
+ },
+ "review 1: the end of a failed attempt is a success": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/runs.rs",
+    "ensures tells_end(*old(self), *self, r, None),"
+   ],
+   [
+    "ports/restate/runs.rs",
+    "exists|e: Option<Event>| #[trigger] told(old(self).opts(), old(self).core(), old(self).out(), *self, e) && stopped(old(self).core(), old(self).ending() is None, r is Ok, e),"
+   ]
+  ]
+ },
+ "review 1: an await that comes too early says that the attempt is suspended": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/progress.rs",
+    "tells_await(*old(self), *self, r),"
+   ]
+  ]
+ },
+ "review 1: after a suspension the calls say that the journal does not match": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/vm.rs",
+    "r is Err ==> tells_end(*old(self), *self, r, None) && refused_call(old(self).opts(), old(self).core(), old(self).out(), *self, None),"
+   ]
+  ]
+ },
+ "review 1: the outcome of a closure is taken after a failure": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/runs.rs",
+    "proposes(*old(self), *self, notification_handle as nat, value, *retry_policy, r is Ok),"
+   ],
+   [
+    "ports/restate/runs.rs",
+    "tells_end(*old(self), *self, r, propose_bar(old(self).opts(), old(self).core(), notification_handle as nat, value, retry_policy.pauses())),"
+   ]
+  ]
+ },
+ "review 1: the stream of a failed attempt stays open": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/restate/endpoint.rs",
+    "self.vm.context.output.is_closed == (self.core().phase is Over),"
+   ],
+   [
+    "ports/restate/published.rs",
+    "x.wf() == ({"
+   ]
+  ]
+ },
+ "review 1: what the version lacks fails the invocation for good": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/vm.rs",
+    "r is Err ==> tells_end(*old(self), *self, r, Some(573)) && refused_call(old(self).opts(), old(self).core(), old(self).out(), *self, Some(573)),"
+   ]
+  ]
+ },
+ "review 1: the hint denies that a closure executes": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/progress.rs",
+    "self.wf(), self.opts() == old(self).opts(), self.core() == old(self).core(), self.ending() is None, hints(self.opts(), self.core(), w, h@),"
+   ]
+  ]
+ },
+ "review 1: the suspension names an id that nobody awaits": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/progress.rs",
+    "proof { lemma_tells(d, w, fut(unresolved_future)); assert(t == wire(d.handles, fut(unresolved_future))); }"
+   ]
+  ]
+ },
+ "review 1: a notification that cannot be read is skipped": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/input.rs",
+    "ensures moved(*old(self), *self, Message::Notification(msg).m(), r),"
+   ]
+  ]
+ },
+ "review 1: a cancellation goes on after a mismatch": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/progress.rs",
+    "ensures polled(o, c, out, *self, f, r), same_room(*old(self), *self),"
+   ]
+  ]
+ },
+ "review 1: a closure's failure that may be tried again is final": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/runs.rs",
+    "r matches Err(e) ==> forall|h: nat| #[trigger] settles_run(c, h, run_exit_result, *retry_policy, false, Some(Event::Raise { code: e.m().0, behavior: e.m().1, delay: e.m().2 })),"
+   ]
+  ]
+ },
+ "review 1: a run answers without saying whether the journal has its result": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/endpoint.rs",
+    "r matches Ok(a) ==> handles_of(a) == Seq::new(result_count(ask_of(call).0), |i: int| old(self).core().next_handle + i as nat)"
+   ]
+  ]
+ },
+ "review 2: a result that comes after a suspension fails the attempt": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/input.rs",
+    "ensures moved(*old(self), *self, Message::Notification(msg).m(), r),"
+   ]
+  ]
+ },
+ "review 2: an ack that comes after the end fails the attempt": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/input.rs",
+    "ensures moved(*old(self), *self, Message::ProposeRunCompletionAck(msg).m(), r),"
+   ]
+  ]
+ },
+ "review 2: the input closes after the end, and that is a failure": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/input.rs",
+    "old(self).phase() is Over ==> self.ending() == old(self).ending(),"
+   ]
+  ]
+ },
+ "review 2: the input closes after the end, and that is a mismatch": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/input.rs",
+    "old(self).phase() is Over ==> self.ending() == old(self).ending(),"
+   ]
+  ]
+ },
+ "review 2: the question whether a handle is completed fails an attempt that is over": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/endpoint.rs",
+    "self.did(*old(self), if runs_code(old(self).core()) { Some(Event::Peek(handle as nat)) } else { None }), self.vm.ending() == old(self).vm.ending(),"
+   ]
+  ]
+ },
+ "review 2: another code: a suspension calls a race unknown, which the runtime reads alike": {
+  "errors": 0,
+  "at": []
+ },
+ "review 2: the state keys are listed in any order": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/context.rs",
+    "r matches EagerGetStateKeys::Keys(ks) ==> lists_keys(self.m(), ks.m()),"
+   ]
+  ]
+ },
+ "review 2: an await waits for a closure that it does not need": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/progress.rs",
+    "ensures self.room() == old(self).room(), ({"
+   ]
+  ]
+ },
+ "review 2: the attempt is ready after its first command": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/vm.rs",
+    "!(self.phase() is Over) ==> r == Ok::<bool, Error>(runs_code(self.core())),"
+   ]
+  ]
+ },
+ "review 2: the frames beyond a batch are dropped": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/endpoint.rs",
+    "exists|xs: Seq<Act>| #[trigger] frames_read(frames@, xs) && self.acted(*old(self), xs) && (xs.len() < frames@.len() ==> self.core().phase is Over),"
+   ],
+   [
+    "ports/restate/endpoint.rs",
+    "self.later(*old(self)), r == (frames@.len() > 0),"
+   ]
+  ]
+ },
+ "review 2: a cancellation drops what has arrived": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/progress.rs",
+    "assert(self.core() == take(d, cancel_handle()));"
+   ]
+  ]
+ },
+ "review 2: an awakeable is named by its handle": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/calls.rs",
+    "r matches Ok(p) ==> p.0 == old(self).core().next_sid && p.1 == old(self).core().next_handle,"
+   ]
+  ]
+ },
+ "review 2: signal names are compared up to the shorter": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/base.rs",
+    "ensures r == (self.m() == other.m()),"
+   ]
+  ]
+ },
+ "review 2: an await looks at the newest first": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/async_results_state.rs",
+    "r ==> forall|c: Core| #[trigger] old(self).holds(c) ==> self.holds(look(c)),"
+   ]
+  ]
+ },
+ "review 2: the frames of a read are taken from the back": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/endpoint.rs",
+    "assert(late_error(x.vm.opts(), all.skip(n)) == (if late_frame(x.vm.opts(), frame) is Some { late_frame(x.vm.opts(), frame) } else { late_error(x.vm.opts(), frames@) }));"
+   ],
+   [
+    "ports/restate/endpoint.rs",
+    "x.inv(), self.inv(), self.later(x), frames_read(all, xs), self.acted(x, xs), self.vm.opts() == x.vm.opts(), self.vm.room() == x.vm.room(),"
+   ]
+  ]
+ },
+ "review 2: what a replay writes does not reach the state": {
+  "errors": 3,
+  "at": [
+   [
+    "ports/restate/calls.rs",
+    "self.non_completable_entry(CommandMessage::ClearAllState(ClearAllStateCommandMessage { name: unwrap_or_default(name) }), false, Ghost(c))"
+   ],
+   [
+    "ports/restate/calls.rs",
+    "self.non_completable_entry(CommandMessage::ClearState(ClearStateCommandMessage { name: unwrap_or_default(name), key }), false, Ghost(c))"
+   ],
+   [
+    "ports/restate/calls.rs",
+    "self.non_completable_entry(CommandMessage::SetState(SetStateCommandMessage { name: unwrap_or_default(name), key, value: Some(value) }),"
+   ]
+  ]
+ },
+ "review 2: an empty value reads as no value": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/context.rs",
+    "ensures says(r, known_value(self.m(), k.m())),"
+   ]
+  ]
+ },
+ "review 2: the outcome of a closure is not recorded after a cancellation": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/runs.rs",
+    "proposes(*old(self), *self, notification_handle as nat, value, *retry_policy, r is Ok),"
+   ]
+  ]
+ },
+ "review 2: a run is done before its result is stored": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/runs.rs",
+    "ensures told(old(self).opts(), c, old(self).out(), *self, Some(Event::Propose { handle: notification_handle as nat, value: value.m() })),"
+   ]
+  ]
+ },
+ "review 2: an await waits though results are unread": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/async_results_state.rs",
+    "ensures ({"
+   ]
+  ]
+ },
+ "review 2: a child whose id the program knows is forgotten": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/runs.rs",
+    "runs_code(old(self).core()) ==> told(old(self).opts(), old(self).core(), old(self).out(), *self, Some(Event::Take(handle as nat))),"
+   ]
+  ]
+ },
+ "review 2: a step that was removed is skipped": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/journal.rs",
+    "r matches Err(e) ==> tells_end(*old(self), *self, r, None) && matched(*old(self), *self, expected.cmd(), lax, Err(e)),"
+   ]
+  ]
+ },
+ "review 2: the name of a run is not compared": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/messages.rs",
+    "ensures r == agrees(other.cmd(), self.cmd(), ignore_payload_equality),"
+   ]
+  ]
+ },
+ "review 2: a replay that diverges suspends": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/progress.rs",
+    "ensures self.room() == old(self).room(), ({"
+   ]
+  ]
+ },
+ "review 2: an old runtime is told to pause or to fail": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/vm.rs",
+    "r.m() == rated(old(self).opts(), e), self.ending() == Some(r.m()),"
+   ]
+  ]
+ },
+ "review 2: a suspension uses up the ids": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/progress.rs",
+    "ensures self.wf(), self.opts() == old(self).opts(), self.core() == over(old(self).core()), self.out() == old(self).out().push(OutMsg::Suspend(tree(awaiting_on))), self.ending() is None, self.room() == old(self).room(),"
+   ]
+  ]
+ },
+ "review 2: an await suspends before its closure has run": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/turns.rs",
+    "ensures ends(o, c, f, e),"
+   ]
+  ]
+ },
+ "review 2: the state keys are listed in any order, helper too": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/reads.rs",
+    "lemma_read(o, c, out, *self, ask, false, used);"
+   ]
+  ]
+ },
+ "review 2: an awakeable is named by its handle, helper too": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/contracts.rs",
+    "r matches Ok(p) ==> p.0 == old(x).core().next_sid && p.1 == old(x).core().next_handle,"
+   ]
+  ]
+ },
+ "review 2: an await looks at the newest first, helper too": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/restate/async_results_state.rs",
+    "f == fut(awaited), self.holds(looks(c, n)), full(looks(c, n).ready), later(c, looks(c, n)), looks(c, n).handles == c.handles,"
+   ],
+   [
+    "ports/restate/async_results_state.rs",
+    "r ==> forall|c: Core| #[trigger] old(self).holds(c) ==> self.holds(Core { queue: c.queue.drop_last(), ready: pushed(c.ready, c.queue.last().id, c.queue.last().value), ..c }),"
+   ]
+  ]
+ },
+ "review 2: an empty value reads as no value, helper too": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/restate/reads.rs",
+    "assert(used == read_now(key.m(), name.m(), known_value(c.eager, key.m())));"
+   ],
+   [
+    "ports/restate/runs.rs",
+    "proof { assert(out + Seq::<OutMsg>::empty() =~= out); assert(told(o, c, out, *self, read)); }"
+   ]
+  ]
+ },
+ "review 2: the name of a run is not compared, helper too": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/journal.rs",
+    "ensures tells_end(*old(self), *self, r, None), matched(*old(self), *self, expected.cmd(), unstable_serialization, match r { Ok(m) => Ok(Some(m)), Err(e) => Err(e) }),"
+   ]
+  ]
+ },
+ "review 2: an old runtime is told to pause or to fail, helper too": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/vm.rs",
+    "!(old(self).phase() is Over) ==> told(old(self).opts(), old(self).core(), old(self).out(), *self, Some(Event::Raise { code: e.m().0, behavior: e.m().1, delay: e.m().2 })),"
+   ]
+  ]
+ },
+ "review 2: an await waits for a closure that it does not need, helper too": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/turns.rs",
+    "ensures ends(o, c, f, e),"
+   ]
+  ]
+ },
+ "review 2: version 7 gets no hint, helper too": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/turns.rs",
+    "ensures ends(o, c, f, e),"
+   ]
+  ]
+ },
+ "review 2: the hint calls an attempt idle that has results to store, helper too": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/turns.rs",
+    "ensures ends(o, c, f, e),"
+   ]
+  ]
+ },
+ "review 2: a replay that diverges suspends, helper too": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/turns.rs",
+    "ensures ends(o, c, f, e),"
+   ]
+  ]
+ },
+ "review 3: to cancel an invocation needs version 7": {
+  "errors": 3,
+  "at": [
+   [
+    "ports/restate/published.rs",
+    "!(ty is Call) && !(ty is OneWayCall) && !(ty is AttachInvocation) && !(ty is GetInvocationOutput) ==> !void_args(ty, args) && !unfit_args(ver, ty, args),"
+   ],
+   [
+    "ports/restate/published.rs",
+    "Syscall::CancelInvocation { target } => { assert(bar(o, c, ask_of(call).0) == refused_for(o.ver, call)); },"
+   ],
+   [
+    "ports/restate/published.rs",
+    "unfit_args(ver, ty, args) == (match ty {"
+   ]
+  ]
+ },
+ "review 3: no version can cancel an invocation": {
+  "errors": 3,
+  "at": [
+   [
+    "ports/restate/published.rs",
+    "!(ty is Call) && !(ty is OneWayCall) && !(ty is AttachInvocation) && !(ty is GetInvocationOutput) ==> !void_args(ty, args) && !unfit_args(ver, ty, args),"
+   ],
+   [
+    "ports/restate/published.rs",
+    "Syscall::CancelInvocation { target } => { assert(bar(o, c, ask_of(call).0) == refused_for(o.ver, call)); },"
+   ],
+   [
+    "ports/restate/published.rs",
+    "unfit_args(ver, ty, args) == (match ty {"
+   ]
+  ]
+ },
+ "review 3: an outcome that nobody waits for is dropped, and the host is told that it counts": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/published.rs",
+    "propose_bar(o, c, h, x, b) == (if o.ver < 6 && failure_metadata(x) || o.ver < 7 && b { Some(573nat) } else if c.phase is Live && !executes(c, h) { Some(571nat) } else { None }),"
+   ],
+   [
+    "ports/restate/published.rs",
+    "proposed_it(o, c, h, x, p, clean, ok, e) == ({"
+   ]
+  ]
+ },
+ "review 3: the options pause and fail for a mismatch are swapped": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/published.rs",
+    "x.opts().on_mismatch == (match x.options.journal_mismatch_retry_behavior {"
+   ]
+  ]
+ },
+ "review 3: an attempt that ended with 570 still says that it replays": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/contracts.rs",
+    "ensures r == state_as(x.core().phase),"
+   ]
+  ]
+ },
+ "review 3: closures that nobody awaits are started": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/turns.rs",
+    "ensures ends(o, c, f, e),"
+   ]
+  ]
+ },
+ "review 3: a signal that equals the one that waits is dropped": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/restate/async_results_state.rs",
+    "r ==> forall|c: Core| #[trigger] old(self).holds(c) ==> self.holds(look(c)),"
+   ],
+   [
+    "ports/restate/async_results_state.rs",
+    "self.ready.m() == pushed(old(self).ready.m(), notification.id.m(), notification.result.m()), self.to_process == old(self).to_process,"
+   ]
+  ]
+ },
+ "review 3: an ephemeral answer stays after it was taken": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/runs.rs",
+    "r matches Ok(v) ==> old(self).core().phase is Live && told(old(self).opts(), old(self).core(), old(self).out(), *self, Some(Event::TakeRead(completion_id as nat)))"
+   ]
+  ]
+ },
+ "review 3: the handle of a cancelled child is forgotten": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/progress.rs",
+    "at(o, c, out, f, n, *self), cancelling(o, self.core()),"
+   ]
+  ]
+ },
+ "review 3: a signal named 17 is the signal 17": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/calls.rs",
+    "proof { assert(out + Seq::<OutMsg>::empty() =~= out); assert(told(o, c, out, *self, Some(Event::Listen(Some(signal_name.m()))))); }"
+   ]
+  ]
+ },
+ "review 3: the first awakeable has the index of the cancellation": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/vm.rs",
+    "ensures r.wf(), r.core() == fresh(), r.out() == Seq::<OutMsg>::empty(), r.opts().ver == version, r.opts().lax == ignore_payload_equality,"
+   ]
+  ]
+ },
+ "review 3: completions go before the signals that came first": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/async_results_state.rs",
+    "f == fut(awaited), self.holds(looks(c, n)), full(looks(c, n).ready), later(c, looks(c, n)), looks(c, n).handles == c.handles,"
+   ]
+  ]
+ },
+ "review 3: a named signal that comes live overtakes the queue": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/input.rs",
+    "ensures moved(*old(self), *self, Message::Notification(msg).m(), r),"
+   ]
+  ]
+ },
+ "review 3: a run that an earlier attempt began is not executed again": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/runs.rs",
+    "assert(self.core() == issued(o, c, ask, used));"
+   ]
+  ]
+ },
+ "review 3: a key that is known to be empty is asked for": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/runs.rs",
+    "proof { assert(self.out() =~= out + error(o, 500)); assert(told(o, c, out, *self, read)); }"
+   ],
+   [
+    "ports/restate/runs.rs",
+    "proof { assert(self.out() =~= out + outputs(o, probe(c), Event::Read(key.m()))); assert(told(o, c, out, *self, read)); }"
+   ]
+  ]
+ },
+ "review 3: taking a result looks ahead in the queue": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/runs.rs",
+    "r matches Ok(v) ==> v.m() == offer(old(self).opts(), old(self).core(), handle as nat),"
+   ],
+   [
+    "ports/restate/runs.rs",
+    "runs_code(old(self).core()) ==> told(old(self).opts(), old(self).core(), old(self).out(), *self, Some(Event::Take(handle as nat))),"
+   ]
+  ]
+ },
+ "review 3: at the end of a replay every notification is made ready": {
+  "errors": 5,
+  "at": [
+   [
+    "ports/restate/journal.rs",
+    "ensures tells_end(*old(self), *self, r, None), matched(*old(self), *self, expected.cmd(), unstable_serialization, match r { Ok(m) => Ok(Some(m)), Err(e) => Err(e) }),"
+   ],
+   [
+    "ports/restate/reads.rs",
+    "proof { assert(self.out() =~= out + issued_out(c, held)); lemma_read(o, c, out, *self, ask, lax, held); }"
+   ]
+  ]
+ },
+ "review 3: a cancellation is told only if there are children": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/progress.rs",
+    "proof { lemma_polled(o, c, out, self.core(), self.out(), *self, f, p.0, End::Ready, res); }"
+   ]
+  ]
+ },
+ "review 3: a mismatch drops the rest of the journal, and the program goes on": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/journal.rs",
+    "assert(answers(o, c, ask, lax, used));"
+   ]
+  ]
+ },
+ "review 3: a journal that begins with no input gives an empty one": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/reads.rs",
+    "ensures made(*old(self), *self, Ask::Input, false, r),"
+   ],
+   [
+    "ports/restate/reads.rs",
+    "r matches Ok(m) ==> old(self).core().replay[0].cmd == Some(m.cmd()),"
+   ]
+  ]
+ },
+ "review 3: an ephemeral read during a replay is a protocol violation": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/runs.rs",
+    "proof { assert(self.out() =~= out + error(o, 570)); assert(told(o, c, out, *self, read)); }"
+   ]
+  ]
+ },
+ "review 3: an old runtime is told to pause by the policy": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/published.rs",
+    "propose_bar(o, c, h, x, b) == (if o.ver < 6 && failure_metadata(x) || o.ver < 7 && b { Some(573nat) } else if c.phase is Live && !executes(c, h) { Some(571nat) } else { None }),"
+   ]
+  ]
+ },
+ "review 3: a signal named 17 is the signal 17, helper too": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/endpoint.rs",
+    "exists|e: Option<Event>| #[trigger] self.did(*old(self), e) && listened(old(self).vm, Some(signal_name.m()), r is Ok, e),"
+   ],
+   [
+    "ports/restate/endpoint.rs",
+    "self.note(Ghost(x), Ghost(choose|e: Option<Event>| #[trigger] told(x.vm.opts(), x.core(), x.vm.out(), self.vm, e) && listened(x.vm, Some(name), r is Ok, e)));"
+   ]
+  ]
+ },
+ "review 3: a named signal that comes live overtakes the queue, helper too": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/input.rs",
+    "ensures told(old(self).opts(), old(self).core(), old(self).out(), *self, Some(Event::Receive(msg.m()))), same_numbers(*old(self), *self),"
+   ]
+  ]
+ },
+ "review 3: a run that an earlier attempt began is not executed again, helper too": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/endpoint.rs",
+    "ensures made(*old(self), *self, ask_of(call).0, ask_of(call).1, r),"
+   ]
+  ]
+ },
+ "review 3: a key that is known to be empty is asked for, helper too": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/endpoint.rs",
+    "ensures tells_end(old(self).vm, self.vm, r, roomy(old(self).vm, read_bar(old(self).vm.opts()))), self.inv(), exists|e: Option<Event>| #[trigger] self.did(*old(self), e) && read_it(old(self).vm, key.m(), r, e),"
+   ],
+   [
+    "ports/restate/endpoint.rs",
+    "self.note(Ghost(x), Ghost(choose|e: Option<Event>| #[trigger] told(x.vm.opts(), x.core(), x.vm.out(), self.vm, e) && read_it(x.vm, k, r, e)));"
+   ]
+  ]
+ },
+ "review 4: the child to cancel is looked up under the handle of its result, helper too": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/calls.rs",
+    "assert(z.core() == issued(o, c, ask, used));"
+   ]
+  ]
+ },
+ "review 4: the signal n completes the command n, helper too": {
+  "errors": 19,
+  "at": [
+   [
+    "ports/restate/messages.rs",
+    "ensures r == agrees(other.cmd(), self.cmd(), ignore_payload_equality),"
+   ]
+  ]
+ },
+ "review 4: a replay lists the keys that there are now, helper too": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/reads.rs",
+    "asks(old(self).opts(), c, old(self).out(), *self, Ask::GetKeys { name: name.m() }, false, r is Ok),"
+   ]
+  ]
+ },
+ "review 4: a timer that is in the journal has fired, helper too": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/endpoint.rs",
+    "ensures made(*old(self), *self, ask_of(call).0, ask_of(call).1, r),"
+   ]
+  ]
+ },
+ "review 4: a race of races is suspended as a wait for all of them": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/progress.rs",
+    "ensures trims(c, w, g),"
+   ]
+  ]
+ },
+ "review 4: the first success of races is suspended as a wait for all of them": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/progress.rs",
+    "ensures trims(c, w, g),"
+   ]
+  ]
+ },
+ "review 4: all of all is suspended as a wait until all have settled": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/progress.rs",
+    "ensures trims(c, w, g),"
+   ]
+  ]
+ },
+ "review 4: all of several results is suspended as a wait until all have settled, and the port's own definition only counts names": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/turns.rs",
+    "ensures describes(o, c, f, t),"
+   ]
+  ]
+ },
+ "review 4: the first success is suspended as a race, and the port's own definition only counts names": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/turns.rs",
+    "ensures describes(o, c, f, t),"
+   ]
+  ]
+ },
+ "review 4: a signal that no handle waits for is thrown away": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/async_results_state.rs",
+    "f == fut(awaited), self.holds(looks(c, n)), full(looks(c, n).ready), later(c, looks(c, n)), looks(c, n).handles == c.handles,"
+   ]
+  ]
+ },
+ "review 4: the result of a run is delivered again when its ack is repeated": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/input.rs",
+    "ensures moved(*old(self), *self, Message::ProposeRunCompletionAck(msg).m(), r),"
+   ]
+  ]
+ },
+ "review 4: the child to cancel is looked up under the handle of its result": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/calls.rs",
+    "lemma_entered_child(o, c, out, y, *self, cmd, 2, unstable_serialization);"
+   ]
+  ]
+ },
+ "review 4: the signal n completes the command n": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/base.rs",
+    "ensures r == (self.m() == other.m()),"
+   ]
+  ]
+ },
+ "review 4: an ack counts for the run before it too": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/input.rs",
+    "ensures moved(*old(self), *self, Message::ProposeRunCompletionAck(msg).m(), r),"
+   ]
+  ]
+ },
+ "review 4: what nobody waits for goes to the back of the queue": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/async_results_state.rs",
+    "f == fut(awaited), self.holds(looks(c, n)), full(looks(c, n).ready), later(c, looks(c, n)), looks(c, n).handles == c.handles,"
+   ]
+  ]
+ },
+ "review 4: a replay lists the keys that there are now": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/reads.rs",
+    "proof { assert(self.out() =~= out + issued_out(c, held)); lemma_read(o, c, out, *self, ask, lax, held); }"
+   ]
+  ]
+ },
+ "review 4: a timer that is in the journal has fired": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/calls.rs",
+    "ensures made(*old(self), *self, issue(CmdTy::Sleep, name.m(), seq![], None, wake_up_time_since_unix_epoch as nat), false, r),"
+   ]
+  ]
+ },
+ "review 4: a failed child ends the wait for all to settle": {
+  "errors": 5,
+  "at": [
+   [
+    "ports/restate/async_results_state.rs",
+    "Err(e) => { proof { lemma_walk_cut(c, f, v0, v, p, i as int); } return Err(e); },"
+   ],
+   [
+    "ports/restate/async_results_state.rs",
+    "ensures ({"
+   ]
+  ]
+ },
+ "review 4: a replay shows the results that the cancellation hid": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/restate/runs.rs",
+    "r == (runs_code(self.core()) && offer(self.opts(), self.core(), handle as nat) is Some),"
+   ],
+   [
+    "ports/restate/runs.rs",
+    "r matches Ok(v) ==> v.m() == offer(old(self).opts(), old(self).core(), handle as nat),"
+   ],
+   [
+    "ports/restate/runs.rs",
+    "runs_code(old(self).core()) ==> told(old(self).opts(), old(self).core(), old(self).out(), *self, Some(Event::Take(handle as nat))),"
+   ]
+  ]
+ },
+ "review 4: an await that diverges starts a closure": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/turns.rs",
+    "ensures ends(o, c, f, e),"
+   ]
+  ]
+ },
+ "review 4: without payload checks the key of a write is not compared": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/messages.rs",
+    "ensures r == agrees(other.cmd(), self.cmd(), ignore_payload_equality),"
+   ]
+  ]
+ },
+ "review 4: a mismatch asks to be tried again at once": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/restate/published.rs",
+    "late_frame(o, f) == (match f {"
+   ],
+   [
+    "ports/restate/published.rs",
+    "taken_as(o, e) == (if o.ver < 7 && !(e.behavior is Retry) { (573nat, Behavior::Retry, None::<nat>) } else {"
+   ]
+  ]
+ },
+ "review 4: a journal entry that does not decode is a mismatch": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/journal.rs",
+    "c.phase is Replay ==> verdict(o, c, Ask::Issue { cmd: asked(want), count }, lax) == unlike(o, c, want, lax),"
+   ]
+  ]
+ },
+ "review 4: what an attempt wrote last is not handed out": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/contracts.rs",
+    "x.later(*old(x)), x.core() == old(x).core(), x.journal.log@ == old(x).journal.log@, r.m() == old(x).journal.waiting(), x.vm.ending() == old(x).vm.ending(), x.vm.room() == old(x).vm.room(),"
+   ]
+  ]
+ },
+ "review 4: the try that has just failed takes no time": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/published.rs",
+    "tries_with(c, d) == (EntryRetryInfo {"
+   ]
+  ]
+ },
+ "review 4: the option for calls decides about sends": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/published.rs",
+    "match x.options.implicit_cancellation {"
+   ]
+  ]
+ },
+ "check 1: a program may ask about any handle while an await is open": {
+  "errors": 2,
+  "at": [
+   [
+    "protocol/Restate/step.rs",
+    "if aside(a, e) { lemma_told_no(o, a, match e { Event::Peek(h) => h, Event::Take(h) => h, _ => 0 }); }"
+   ],
+   [
+    "protocol/Restate/step.rs",
+    "lemma_told_no(o, a, h);"
+   ]
+  ]
+ },
+ "check 1: a program may await something else while an await is open": {
+  "errors": 2,
+  "at": [
+   [
+    "protocol/Restate/step.rs",
+    "assert(unsettled(o, m, f));"
+   ],
+   [
+    "protocol/Restate/step.rs",
+    "ensures ({"
+   ]
+  ]
+ },
+ "check 1: a program may issue a command while an await is open": {
+  "errors": 2,
+  "at": [
+   [
+    "protocol/Restate/step.rs",
+    "lemma_eval_same(c, b.core, f);"
+   ],
+   [
+    "protocol/Restate/step.rs",
+    "lemma_story_push(o, a, b, x);"
+   ]
+  ]
+ },
+ "check 1: a program that asks about its open await has left it, as before": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/guide.rs",
+    "ensures ({"
+   ]
+  ]
+ },
+ "check 1: what is asked about an open await is a part of the story": {
+  "errors": 3,
+  "at": [
+   [
+    "protocol/Restate/step.rs",
+    "ensures story_ok(o, advance(o, a, Event::Peek(h))),"
+   ],
+   [
+    "protocol/Restate/step.rs",
+    "ensures story_ok(o, advance(o, a, Event::Take(h))),"
+   ],
+   [
+    "protocol/Restate/step.rs",
+    "lemma_eval_same(c, b.core, f);"
+   ]
+  ]
+ },
+ "check 1: an await stays open when an ephemeral answer comes before it was looked at": {
+  "errors": 1,
+  "at": [
+   [
+    "protocol/Restate/step.rs",
+    "assert(unsettled(o, m, f));"
+   ]
+  ]
+ },
+ "check 1: an ephemeral answer closes the await": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/published.rs",
+    "e matches Event::Poll { f, end, .. } ==> (advance(o, a, e).wait is None"
+   ]
+  ]
+ },
+ "check 1: a child of a join settles it": {
+  "errors": 1,
+  "at": [
+   [
+    "protocol/Restate/step.rs",
+    "ensures settles(Fut::All(seq![Fut::One(h), Fut::One(k)]), h),"
+   ]
+  ]
+ },
+ "check 1: R2 does not say what the questions about an open await are told": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/published.rs",
+    "r2(o, a) == (a.steady ==> all_told(o, a.arrived, a.issued, a.obs)"
+   ]
+  ]
+ },
+ "check 1: a replay may be told another answer to a command": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/published.rs",
+    "replayed(o, r, x, y) == (x.steady && y.steady ==> forall|n: int| 0 <= n && #[trigger] same_acts(x.obs, y.obs, n)"
+   ]
+  ]
+ },
+ "check 1: a replay is refused only if its program changed, whatever has been written since": {
+  "errors": 1,
+  "at": [
+   [
+    "protocol/Restate/outcome.rs",
+    "assert(known(r, y.no) <= recorded(r, x.no));"
+   ]
+  ]
+ },
+ "check 1: a replay is refused only if its program changed, however far the earlier attempt went": {
+  "errors": 1,
+  "at": [
+   [
+    "protocol/Restate/outcome.rs",
+    "lemma_same_commands(o, s, i, k, j, l);"
+   ]
+  ]
+ },
+ "check 1: a replay is refused only if its program changed, though it gave up an await": {
+  "errors": 1,
+  "at": [
+   [
+    "protocol/Restate/outcome.rs",
+    "ensures blamed(s.rt, att(s, i, k), att(s, j, l)),"
+   ]
+  ]
+ },
+ "check 1: the loop asks about another handle than the one it awaits": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/guide.rs",
+    "let _ = completed(x, Ghost(f), 1);"
+   ],
+   [
+    "ports/restate/guide.rs",
+    "proof { if one && r is Ok { lemma_on_the_way(y, z, *x, handle as nat, before, r->Ok_0); } }"
+   ]
+  ]
+ },
+ "check 1: the loop awaits another future when it comes back": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/guide.rs",
+    "Err(e) => { proof { lemma_in_order(*x, f); } return Err(e); },"
+   ],
+   [
+    "ports/restate/guide.rs",
+    "let r = awaited(x, future);"
+   ]
+  ]
+ },
+ "check 1: the loop sets a timer when it is sent away": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/guide.rs",
+    "ensures stays(*old(x), *x), sdk.awaits() == old(sdk).awaits(),"
+   ]
+  ]
+ },
+ "check 1: the SDK side of the loop may do anything to the attempt": {
+  "errors": 3,
+  "at": [
+   [
+    "ports/restate/guide.rs",
+    "Ok(away) => if let Err(e) = sent_away(x, sdk, away) { proof { lemma_in_order(*x, f); } return Err(e); },"
+   ],
+   [
+    "ports/restate/guide.rs",
+    "ensures keeps_to(*x, fut(future)), r matches Ok(a) ==> awaits_at(*old(x), *x, fut(future), a),"
+   ],
+   [
+    "ports/restate/guide.rs",
+    "keeps_to(*x, old(sdk).awaits()), all_in_order(*x),"
+   ]
+  ]
+ },
+ "check 1: the SDK side of the loop may act for the program": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/restate/guide.rs",
+    "before == now(*old(x)).obs, one == (f == Fut::One(handle as nat) && now(*old(x)).wait is None), one ==> on_the_way(*x, handle as nat, before),"
+   ],
+   [
+    "ports/restate/guide.rs",
+    "invariant keeps_to(*x, f), sdk.awaits() == f, f == old(sdk).awaits(), now(*x).obs == now(*old(x)).obs,"
+   ]
+  ]
+ },
+ "check 1: the loop awaits the handle without a question before it, it is said": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/guide.rs",
+    "assert(now(x).obs =~= before + loop_acts(h, Some(n), v));"
+   ]
+  ]
+ },
+ "check 1: the replay does the same in the loop, though the first question was answered otherwise": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/guide.rs",
+    "assert(m is Some == n is Some);"
+   ]
+  ]
+ },
+ "check 1: being sent away shows in what the loop did, it is said": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/guide.rs",
+    "assert(now(z).obs == before.push(asked(h, false)));"
+   ],
+   [
+    "ports/restate/guide.rs",
+    "ensures match r {"
+   ]
+  ]
+ },
+ "assert(false) in the progress loop, when it is sent away": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/guide.rs",
+    "AwaitResponse::WaitingExternalProgress { .. } => { sdk.await_external_progress(x); proof { assert(false); } },"
+   ]
+  ]
+ },
+ "assert(false) in the progress loop, when it has the result": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/guide.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of the progress loop": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/guide.rs",
+    "proof { lemma_in_order(*x, f); assert(false); }"
+   ]
+  ]
+ },
+ "check 1: the loop for a join asks about a part of it between two rounds": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/guide.rs",
+    "Ok(away) => { let _ = x.is_completed(1); if let Err(e) = sent_away(x, sdk, away) { proof { lemma_in_order(*x, f); } return Err(e); } },"
+   ],
+   [
+    "ports/restate/guide.rs",
+    "keeps_to(*x, old(sdk).awaits()), all_in_order(*x),"
+   ]
+  ]
+ },
+ "assert(false) in the loop for a join, when the await has settled": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/guide.rs",
+    "Ok(AwaitResponse::AnyCompleted) => { proof { lemma_in_order(*x, f); assert(false); } return Ok(Settled::Yes); },"
+   ]
+  ]
+ },
+ "assert(false) at the end of the loop for a join": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/guide.rs",
+    "proof { lemma_in_order(*x, f); assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of the example": {
+  "errors": 1,
+  "at": [
+   [
+    "protocol/Restate/example.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "check 2: before version 7 a 570 is always to be tried again, as the port had it": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/vm.rs",
+    "r.m() == rated(old(self).opts(), e), self.ending() == Some(r.m()),"
+   ]
+  ]
+ },
+ "check 2: before version 7 a 570 is always to be tried again, helper too": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/vm.rs",
+    "!(old(self).phase() is Over) ==> told(old(self).opts(), old(self).core(), old(self).out(), *self, Some(Event::Raise { code: e.m().0, behavior: e.m().1, delay: e.m().2 })),"
+   ]
+  ]
+ },
+ "check 2: before version 7 a 570 is always to be tried again, helper and model too": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/published.rs",
+    "late_frame(o, f) == (match f {"
+   ]
+  ]
+ },
+ "check 2: the options do not decide about a mismatch in any version": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/vm.rs",
+    "r.m() == rated(old(self).opts(), e), self.ending() == Some(r.m()),"
+   ]
+  ]
+ },
+ "check 2: R2 holds only as far as the replay has used the commands too": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/published.rs",
+    "replayed(o, r, x, y) == (x.steady && y.steady ==> forall|n: int| 0 <= n && #[trigger] same_acts(x.obs, y.obs, n)"
+   ]
+  ]
+ },
+ "assert(false) where two attempts did the same": {
+  "errors": 1,
+  "at": [
+   [
+    "protocol/Restate/pair.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "check 4: the value of a signal is never compared": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/messages.rs",
+    "ensures r == agrees(other.cmd(), self.cmd(), ignore_payload_equality),"
+   ]
+  ]
+ },
+ "check 4: without payload checks a signal's failure passes for a value": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/messages.rs",
+    "ensures r == agrees(other.cmd(), self.cmd(), ignore_payload_equality),"
+   ]
+  ]
+ },
+ "check 4: without payload checks the name of a signal is not compared": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/messages.rs",
+    "ensures r == agrees(other.cmd(), self.cmd(), ignore_payload_equality),"
+   ]
+  ]
+ },
+ "check 4: the value of a signal is compared though its check is waived, model too": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/restate/published.rs",
+    "agrees(want, held, lax) == (want.ty == held.ty && match want.ty {"
+   ],
+   [
+    "ports/restate/published.rs",
+    "ensures ({"
+   ]
+  ]
+ },
+ "check 4: without payload checks a failure passes for a value, model too": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/restate/published.rs",
+    "agrees(want, held, lax) == (want.ty == held.ty && match want.ty {"
+   ],
+   [
+    "ports/restate/published.rs",
+    "ensures ({"
+   ]
+  ]
+ },
+ "check 4: a signal waives the check of its value by itself, helper too": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/published.rs",
+    "ask_of(Syscall::CompleteSignal { target: k, name: v, value: e })"
+   ]
+  ]
+ },
+ "check 4: the view of a signal leaves out its value": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/published.rs",
+    "m15.cmd() == (Cmd { ty: CmdTy::SendSignal, name: m15.entry_name.m(), args: seq![Arg::Text(m15.target_invocation_id.m()), signal_arg(m15.signal_id)], ids: seq![], payload: m15.result.m(), time: 0 }),"
+   ]
+  ]
+ },
+ "assert(false) at the end of theorem_exec_attempt": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/exec_bridge.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "assert(false) at the end of theorem_exec_restate": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/exec_bridge.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "assert(false) at the end of new": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/endpoint.rs",
+    "proof { assert(journal.waiting() =~= seq![]); assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of start": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/endpoint.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "assert(false) at the end of notify_input": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/endpoint.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of notify_input_closed": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/endpoint.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of notify_error": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/endpoint.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of take_output": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/endpoint.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of is_ready_to_execute": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/endpoint.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of state": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/endpoint.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of sys_input": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/endpoint.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of call": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/endpoint.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of sys_awakeable": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/endpoint.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of create_signal_handle": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/endpoint.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of do_await": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/endpoint.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of is_completed": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/endpoint.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of take_notification": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/endpoint.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of propose_run_completion": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/endpoint.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of ephemeral_state_get": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/endpoint.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of take_ephemeral_notification": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/endpoint.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of sys_end": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/restate/endpoint.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ }
+}

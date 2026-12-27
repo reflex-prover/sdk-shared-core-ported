@@ -1,0 +1,3 @@
+      2 src/ports/restate/vm_log.rs:GHist::<Packet>::new
+      1 src/ports/restate/vm_log.rs:GLog::<P>::new
+      2 src/ports/restate/vm_log.rs:IoRec::<Packet>::new

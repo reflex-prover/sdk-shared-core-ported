@@ -1,0 +1,1 @@
+# Every assume_specification, axiom and external function of src/ports/restate, one per line. None yet.

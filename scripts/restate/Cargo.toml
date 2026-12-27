@@ -1,0 +1,23 @@
+[package]
+name = "restate-diff"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "diff"
+path = "diff.rs"
+
+[[bin]]
+name = "recovery"
+path = "recovery.rs"
+
+[dependencies]
+restate-sdk-shared-core = { path = "../../third_party/restate", features = ["_protocol"] }
+# the release before upstream #99 was fixed, for its witness
+restate-sdk-shared-core-8-1 = { package = "restate-sdk-shared-core", version = "=8.1.0" }
+bytes = "1"
+prost = "0"
+
+[profile.dev]
+debug = 0

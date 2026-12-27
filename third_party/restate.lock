@@ -1,0 +1,4 @@
+url=https://github.com/restatedev/sdk-shared-core
+commit=6037dc30cc2aa3c581b28cd84cab153a8da124aa
+describe=v9.0.0
+crate=restate-sdk-shared-core
