@@ -36,7 +36,7 @@ does what the protocol documents (`theorem_exec_restate`).
   when an `AwaitingOnMessage` is sent and what its flag says (`hints`); what becomes of a closure that failed (`settles_run`), and that an outcome which is handed in during a replay is ignored (`proposed_it`);
   that the cancellation signal alone is awaited if nothing else is (`with_cancel`); what an attempt that is over still answers (`late`, `same_room`).
 - **Fixes in the port:** F1 to F7 ([findings](docs/ghost-log/restate/findings.md)). Upstream at the pin does not satisfy the clauses. Upstream's pull requests 134 and 136 address F1 and F7.
-  F2 through F6 have not been reported upstream. F3 and F4 cover a result of the wrong kind for a child's invocation id and a second start on the same stream. The port ends the attempt with 571 in both cases.
+  We reported F2 through F6 as ordinary issues ([#137](https://github.com/restatedev/sdk-shared-core/issues/137), [#138](https://github.com/restatedev/sdk-shared-core/issues/138), [#139](https://github.com/restatedev/sdk-shared-core/issues/139)). F3 and F4 cover a result of the wrong kind for a child's invocation id and a second start on the same stream. The port ends the attempt with 571 in both cases.
 - **Trusted items:** none.
 
 ## Assumptions and omissions

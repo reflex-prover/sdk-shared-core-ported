@@ -5,11 +5,11 @@ Pin: 6037dc30 (v9.0.0), which was also the head of `main` on 2026-12-27.
 | Finding | At the pin | At head | Public reference |
 |---|---|---|---|
 | F1: while a cancellation waits for the invocation ids of the children, an await for something else returns, so a replay that has the ids sees the cancellation first and the live run saw the result first | yes | yes; a fix is open | [sdk-shared-core#132](https://github.com/restatedev/sdk-shared-core/issues/132), [#134](https://github.com/restatedev/sdk-shared-core/pull/134) |
-| F2: a program that ends while the journal still has commands gets 571 `PROTOCOL_VIOLATION`, not 570 `JOURNAL_MISMATCH` | yes | yes | not reported |
-| F3: a timer completion on a child's invocation id handle makes the VM panic when the program takes the result or the VM looks up the child for cancellation | yes | yes | not reported |
-| F4: a second `StartMessage` on one stream discards queued results and can lead to 570 or a panic | yes | yes | not reported |
-| F5: a second notification with the id of a completion that was not taken yet replaces the first | yes | yes | not reported |
-| F6: `sys_state_get_keys` lists a key that this invocation has cleared, if the state map was complete | yes | yes | not reported |
+| F2: a program that ends while the journal still has commands gets 571 `PROTOCOL_VIOLATION`, not 570 `JOURNAL_MISMATCH` | yes | yes | [sdk-shared-core#138](https://github.com/restatedev/sdk-shared-core/issues/138), reported by us |
+| F3: a timer completion on a child's invocation id handle makes the VM panic when the program takes the result or the VM looks up the child for cancellation | yes | yes | [sdk-shared-core#139](https://github.com/restatedev/sdk-shared-core/issues/139), reported by us |
+| F4: a second `StartMessage` on one stream discards queued results and can lead to 570 or a panic | yes | yes | [sdk-shared-core#139](https://github.com/restatedev/sdk-shared-core/issues/139), reported by us |
+| F5: a second notification with the id of a completion that was not taken yet replaces the first | yes | yes | [sdk-shared-core#139](https://github.com/restatedev/sdk-shared-core/issues/139), reported by us |
+| F6: `sys_state_get_keys` lists a key that this invocation has cleared, if the state map was complete | yes | yes | [sdk-shared-core#137](https://github.com/restatedev/sdk-shared-core/issues/137), reported by us |
 | F7: with the payload checks off (`PayloadChecksDisabled`), the value that `sys_complete_signal` sends is compared all the same, so a replay that brings other octets ends with 570. A codec that encrypts gives other octets each time | yes | yes; a fix is open | [#136](https://github.com/restatedev/sdk-shared-core/pull/136) |
 | #99, the row's second witness: two signals with one name, and only the last one is delivered | no (fixed in 9.0.0; seen on 8.1.0) | no | [sdk-shared-core#99](https://github.com/restatedev/sdk-shared-core/issues/99) |
 
@@ -30,7 +30,7 @@ The fault is in the kind of value supplied for the handle. The panics show a fai
 
 **Who can cause F3 and F4.** A panic or lost result triggered by an incoming message can look like a security bug. We treat both as ordinary bugs because only the runtime, or someone who can
 speak to the endpoint in its place, can send these messages, and the harm shown is that the affected attempt fails. The documented runtime supplies the child's invocation id and starts each stream once.
-We did not check whether a panic in one attempt disturbs others in the same process in the SDKs built on this crate. Neither finding was reported upstream.
+We did not check whether a panic in one attempt disturbs others in the same process in the SDKs built on this crate. Both are reported as an ordinary issue ([#139](https://github.com/restatedev/sdk-shared-core/issues/139)).
 
 F7 breaks what upstream documents of the option: "This will disable checking payloads". It is in `SendSignalCommandMessage::header_eq` (`src/service_protocol/messages.rs`, line 307), which ignores the flag that every other command with a
 payload follows. The replay it ends writes nothing, so R3 holds of it, but the invocation cannot get past the signal: every attempt at that journal ends in the same way. It needs a program that completes a signal, on a
